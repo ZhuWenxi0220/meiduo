@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>收银台 - 支付宝</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #F5F6F7;
+    color: #1F2329;
+    min-height: 100vh;
+  }
+
+  /* 顶栏 */
+  .pay-header {
+    background: #fff;
+    border-bottom: 1px solid #EBEDF0;
+  }
+  .pay-header__inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .pay-logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #1677FF;
+    letter-spacing: .5px;
+  }
+  .pay-logo__dot {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: #1677FF;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .pay-header__divider {
+    width: 1px; height: 18px;
+    background: #E5E6EB;
+  }
+  .pay-header__title {
+    font-size: 15px;
+    color: #4E5969;
+  }
+  .pay-header__back {
+    margin-left: auto;
+    font-size: 13px;
+    color: #86909C;
+    text-decoration: none;
+  }
+  .pay-header__back:hover { color: #1677FF; }
+
+  /* 主区 */
+  .pay-main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  /* 订单信息 */
+  .order-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 28px 32px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .order-card__label {
+    font-size: 14px;
+    color: #86909C;
+    margin-bottom: 10px;
+  }
+  .order-card__amount {
+    font-size: 40px;
+    font-weight: 700;
+    color: #1F2329;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+  .order-card__amount span {
+    font-size: 22px;
+    margin-right: 4px;
+    font-weight: 600;
+  }
+  .order-card__no {
+    font-size: 13px;
+    color: #86909C;
+    margin-top: 14px;
+  }
+  .order-card__no b {
+    color: #4E5969;
+    font-weight: 500;
+    font-family: ui-monospace, Menlo, monospace;
+  }
+  .order-card__timer {
+    text-align: right;
+  }
+  .order-card__timer-label {
+    font-size: 13px;
+    color: #86909C;
+    margin-bottom: 8px;
+  }
+  .order-card__timer-val {
+    font-size: 26px;
+    font-weight: 600;
+    color: #FF6000;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  /* 支付方式 */
+  .method-card {
+    background: #fff;
+    border-radius: 14px;
+    margin-top: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
+    overflow: hidden;
+  }
+  .method-card__head {
+    padding: 20px 32px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1F2329;
+  }
+  .method-list {
+    padding: 12px 32px 24px;
+  }
+  .method-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    border: 1.5px solid #EBEDF0;
+    border-radius: 12px;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+    position: relative;
+  }
+  .method-item:hover { border-color: #9CC4FF; }
+  .method-item.on {
+    border-color: #1677FF;
+    background: #F4F8FF;
+  }
+  .method-item__icon {
+    width: 42px; height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex: 0 0 42px;
+  }
+  .method-item__icon.blue { background: #E8F1FF; color: #1677FF; }
+  .method-item__icon.orange { background: #FFF0E6; color: #FF6000; }
+  .method-item__name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #1F2329;
+  }
+  .method-item__desc {
+    font-size: 12px;
+    color: #86909C;
+    margin-top: 4px;
+  }
+  .method-item__badge {
+    font-size: 11px;
+    color: #1677FF;
+    background: #E8F1FF;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 8px;
+    font-weight: 500;
+  }
+  .method-item__radio {
+    margin-left: auto;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #C9CDD4;
+    position: relative;
+    flex: 0 0 20px;
+  }
+  .method-item.on .method-item__radio {
+    border-color: #1677FF;
+    border-width: 6px;
+  }
+
+  /* 底部操作 */
+  .pay-footer {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+  }
+  .btn-pay {
+    height: 52px;
+    padding: 0 56px;
+    border: 0;
+    border-radius: 10px;
+    background: #1677FF;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+  .btn-pay:hover { background: #0E5FD8; }
+  .btn-pay:active { transform: scale(.98); }
+  .btn-pay:disabled {
+    background: #A8C6F5;
+    cursor: not-allowed;
+  }
+  .btn-cancel {
+    height: 52px;
+    padding: 0 28px;
+    border: 1px solid #E5E6EB;
+    border-radius: 10px;
+    background: #fff;
+    color: #4E5969;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+  }
+  .btn-cancel:hover { border-color: #C9CDD4; }
+
+  /* 加载动画 */
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2px solid rgba(255, 255, 255, .35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* 成功遮罩 */
+  .success-mask {
+    position: fixed;
+    inset: 0;
+    background: rgba(31, 35, 41, .5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+  }
+  .success-mask.show { display: flex; }
+  .success-box {
+    background: #fff;
+    border-radius: 16px;
+    width: 340px;
+    padding: 40px 32px 32px;
+    text-align: center;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
+  }
+  .success-icon {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: #E8F8EE;
+    color: #00B42A;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: pop .4s cubic-bezier(.2, 1.4, .5, 1);
+  }
+  @keyframes pop {
+    from { transform: scale(.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  .success-box h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1F2329;
+    margin-bottom: 10px;
+  }
+  .success-box p {
+    font-size: 13px;
+    color: #86909C;
+    line-height: 1.7;
+  }
+  .success-box p b { color: #4E5969; font-weight: 500; }
+
+  /* 安全提示 */
+  .pay-tip {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    font-size: 12px;
+    color: #A9AEB8;
+    line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<header class="pay-header">
+  <div class="pay-header__inner">
+    <div class="pay-logo">
+      <span class="pay-logo__dot">支</span>
+      支付宝
+    </div>
+    <div class="pay-header__divider"></div>
+    <div class="pay-header__title">收银台</div>
+    <a href="javascript:history.back()" class="pay-header__back">返回订单</a>
+  </div>
+</header>
+
+<main class="pay-main">
+  <div class="order-card">
+    <div>
+      <div class="order-card__label">订单支付金额</div>
+      <div class="order-card__amount"><span>¥</span><em id="amount" style="font-style:normal;">0.00</em></div>
+      <div class="order-card__no">订单号：<b id="orderNo">—</b></div>
+    </div>
+    <div class="order-card__timer">
+      <div class="order-card__timer-label">支付剩余时间</div>
+      <div class="order-card__timer-val" id="timer">15:00</div>
+    </div>
+  </div>
+
+  <div class="method-card">
+    <div class="method-card__head">选择支付方式</div>
+    <div class="method-list">
+      <div class="method-item on" data-method="balance">
+        <div class="method-item__icon blue">余</div>
+        <div>
+          <div class="method-item__name">余额宝<span class="method-item__badge">推荐</span></div>
+          <div class="method-item__desc">可用余额 ¥8,888.00</div>
+        </div>
+        <div class="method-item__radio"></div>
+      </div>
+      <div class="method-item" data-method="bank">
+        <div class="method-item__icon orange">卡</div>
+        <div>
+          <div class="method-item__name">招商银行储蓄卡（8888）</div>
+          <div class="method-item__desc">单笔限额 ¥50,000.00</div>
+        </div>
+        <div class="method-item__radio"></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div class="pay-footer">
+  <a href="user_center_order.html" class="btn-cancel">稍后支付</a>
+  <button type="button" class="btn-pay" id="payBtn">立即支付</button>
+</div>
+
+<div class="pay-tip">
+  演示环境：本页面为课程项目模拟收银台，不产生真实资金往来。
+</div>
+
+<div class="success-mask" id="successMask">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <h3>支付成功</h3>
+    <p>正在跳转到订单结果页…</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* 读取参数 */
+  function getParam(name) {
+    var m = new RegExp("(^|&)" + name + "=([^&]*)(&|$)", "i")
+      .exec(window.location.search.substr(1));
+    return m ? decodeURIComponent(m[2]) : "";
+  }
+
+  var orderId = getParam("order_id");
+
+  /* 读下单时暂存的订单信息 */
+  var last = null;
+  try { last = JSON.parse(localStorage.getItem("md_last_order") || "null"); } catch (e) {}
+
+  var amount = "0.00";
+  if (getParam("amount")) amount = getParam("amount");
+  else if (last && last.amount) amount = last.amount;
+  if (!orderId && last && last.order_id) orderId = last.order_id;
+  if (!orderId) orderId = "2026" + String(Date.now()).slice(-10);
+
+  document.getElementById("amount").textContent = Number(amount).toFixed(2);
+  document.getElementById("orderNo").textContent = orderId;
+
+  /* 支付方式切换 */
+  var items = document.querySelectorAll(".method-item");
+  for (var i = 0; i < items.length; i++) {
+    items[i].addEventListener("click", function () {
+      for (var j = 0; j < items.length; j++) items[j].classList.remove("on");
+      this.classList.add("on");
+    });
+  }
+
+  /* 倒计时 15 分钟 */
+  var left = 15 * 60;
+  var timerEl = document.getElementById("timer");
+  var tick = setInterval(function () {
+    left--;
+    if (left <= 0) {
+      clearInterval(tick);
+      timerEl.textContent = "00:00";
+      return;
+    }
+    var m = Math.floor(left / 60);
+    var s = left % 60;
+    timerEl.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }, 1000);
+
+  /* 支付 */
+  var btn = document.getElementById("payBtn");
+  var mask = document.getElementById("successMask");
+  var paid = false;
+
+  btn.addEventListener("click", function () {
+    if (paid) return;
+    paid = true;
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner"></span>支付中…';
+
+    setTimeout(function () {
+      var tradeId = "T" + Date.now();
+      try {
+        var orders = JSON.parse(localStorage.getItem("md_orders") || "[]");
+        orders.unshift({
+          order_id: orderId,
+          amount: Number(amount).toFixed(2),
+          trade_id: tradeId,
+          status: "已支付",
+          time: new Date().toLocaleString("zh-CN")
+        });
+        localStorage.setItem("md_orders", JSON.stringify(orders));
+      } catch (e) {}
+
+      mask.classList.add("show");
+      setTimeout(function () {
+        location.href = "pay_success.html?trade_id=" + tradeId;
+      }, 1100);
+    }, 1600);
+  });
+})();
+</script>
+</body>
+</html>

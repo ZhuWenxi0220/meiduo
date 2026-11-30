@@ -1,0 +1,92 @@
+/* ==========================================================
+   多模态跨境电商商品智能处理系统 — 设计变量
+   所有页面统一引用本文件，禁止在页面内硬编码色值/字号/间距
+   ========================================================== */
+
+:root {
+  /* ---------- 主色 ---------- */
+  --color-primary:        #FF6000;
+  --color-primary-hover:  #E05500;
+  --color-primary-active: #C74A00;
+  --color-primary-light:  #FFF0E6;
+  --color-primary-border: #FFD4B8;
+
+  /* ---------- 功能色 ---------- */
+  --color-success:        #2BB673;
+  --color-success-light:  #E8F6EF;
+  --color-warning:        #FAAD14;
+  --color-warning-light:  #FFF7E6;
+  --color-danger:         #E1251B;
+  --color-danger-light:   #FFF0EB;
+  --color-info:           #1677FF;
+  --color-info-light:     #E8F1FF;
+
+  /* ---------- 文字（6 档，收敛） ---------- */
+  --text-title:     #1F2329;   /* 标题 */
+  --text-body:      #4E5969;   /* 正文 */
+  --text-secondary: #86909C;   /* 次要说明 */
+  --text-disabled:  #C9CDD4;   /* 禁用 */
+  --text-inverse:   #FFFFFF;   /* 深底反白 */
+
+  /* ---------- 边框 ---------- */
+  --border-base:  #E5E6EB;   /* 输入框、卡片外框 */
+  --border-light: #F2F3F5;   /* 表格行分隔 */
+
+  /* ---------- 背景 ---------- */
+  --bg-page:  #F4F5F7;
+  --bg-card:  #FFFFFF;
+  --bg-hover: #FAFBFC;
+  --bg-mask:  rgba(0, 0, 0, .45);
+
+  /* ---------- 字号（6 档） ---------- */
+  --fs-xs:   12px;   /* 辅助、标签、角标 */
+  --fs-sm:   13px;   /* 表格、次要 */
+  --fs-base: 14px;   /* 正文基准 */
+  --fs-md:   16px;   /* 小标题 */
+  --fs-lg:   20px;   /* 区块标题 */
+  --fs-xl:   28px;   /* 页面主标题 */
+
+  /* ---------- 行高 ---------- */
+  --lh-tight: 1.4;   /* 标题 */
+  --lh-base:  1.6;   /* 正文 */
+
+  /* ---------- 字重 ---------- */
+  --fw-normal: 400;
+  --fw-medium: 500;
+  --fw-bold:   600;
+
+  /* ---------- 间距（4 的倍数） ---------- */
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+
+  /* ---------- 圆角（3 档，收敛） ---------- */
+  --radius-sm:   6px;   /* 标签、输入框、小按钮 */
+  --radius-md:   8px;   /* 按钮、卡片 */
+  --radius-lg:   12px;  /* 弹窗、大卡片 */
+  --radius-full: 999px; /* 胶囊、圆形 */
+
+  /* ---------- 阴影（2 档） ---------- */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, .06);
+  --shadow-pop:  0 8px 24px rgba(0, 0, 0, .12);
+
+  /* ---------- 布局 ---------- */
+  --sidebar-w:   200px;
+  --topbar-h:    56px;
+  --content-max: 1200px;
+
+  /* ---------- 控件高度 ---------- */
+  --h-sm: 32px;
+  --h-md: 36px;
+  --h-lg: 40px;
+
+  /* ---------- 字体 ---------- */
+  --font-sans: "Microsoft YaHei", "微软雅黑", "PingFang SC",
+               -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Consolas", "Monaco", "Courier New", monospace;
+}

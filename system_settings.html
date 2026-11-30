@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系统设置 · AI卖家中心</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/seller.css">
+<style>/* 页面内容区专用样式（外壳规则已剥离，统一由 app.css 接管） */
+.icon{flex:0 0 auto;vertical-align:middle;}/* 版本角标：仅用于确认浏览器加载的是哪一版文件，正式答辩前可整段删除 */
+#vBadge{position:fixed;right:10px;bottom:10px;z-index:9999;background:rgba(31,35,41,.82);color:#fff;
+font:11px/1.6 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',Arial,sans-serif;padding:4px 10px;
+border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>美多<span class="brand-accent">跨境</span><small>AI卖家中心</small></span>
+    </div>
+    <div class="seller-pill">卖家：哈萨克跨境优选店</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="appSidebar">
+<div class="nav-label">工作台导航</div>
+<nav>
+  <a class="nav-link" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>经营概览</span></a>
+  <a class="nav-link" href="ai_workbench.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>AI 智能发布</span></a>
+  <a class="nav-link" href="ai_copywriter.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg><span>AI 文案生成</span></a>
+  <a class="nav-link" href="ai_image_recognition.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>AI 识图</span></a>
+  <a class="nav-link" href="ai_translate.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>AI 智能翻译</span></a>
+  <a class="nav-link" href="term_library.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>术语库</span></a>
+  <a class="nav-link" href="ai_sentiment_analysis.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>AI 情感分析</span></a>
+  <a class="nav-link" href="ai_batch_process.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>AI 批量处理</span></a>
+  <a class="nav-link" href="ai_history.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>历史记录</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="marketing_copy.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>营销文案库</span></a>
+  <a class="nav-link" href="product_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>商品管理</span></a>
+  <a class="nav-link" href="product_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>商品详情</span></a>
+  <a class="nav-link" href="order_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>订单管理</span></a>
+  <a class="nav-link" href="shipping_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>发货管理</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="stats_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>数据看板</span></a>
+  <a class="nav-link" href="seller_profile.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>卖家资料</span></a>
+  <a class="nav-link active" href="system_settings.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>系统设置</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="shop_preview.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>预览我的店铺</span></a>
+</nav>
+  </aside>
+<main class="main-content">
+  <div class="page-head">
+    <div>
+      <h1>系统设置</h1>
+      <p>配置店铺基础信息与 AI 自动化处理偏好，设置会保存在本机浏览器中</p>
+    </div>
+    <div class="head-actions">
+      <button class="button secondary" type="button" id="btnReset">重置</button>
+      <button class="button primary" type="button" id="btnSave">保存设置</button>
+    </div>
+  </div>
+
+  <div class="grid-two">
+    <section class="panel">
+      <div class="panel-head"><div class="panel-title">店铺基础信息</div></div>
+      <div class="form-grid">
+        <div class="field">
+          <label class="field-label">店铺名称</label>
+          <input class="input" id="fShopName" type="text" value="哈萨克跨境优选店" placeholder="将展示在买家端店铺页">
+        </div>
+        <div class="field">
+          <label class="field-label">客服邮箱</label>
+          <input class="input" id="fEmail" type="email" value="service@example.com" placeholder="用于接收平台通知">
+        </div>
+        <div class="field">
+          <label class="field-label">发货地</label>
+          <input class="input" id="fShipFrom" type="text" value="广东省深圳市" placeholder="省 / 市">
+        </div>
+        <div class="field">
+          <label class="field-label">默认承运商</label>
+          <select class="select" id="fCarrier">
+            <option>云途物流</option>
+            <option>燕文物流</option>
+            <option>4PX 递四方</option>
+            <option>DHL eCommerce</option>
+          </select>
+        </div>
+      </div>
+      <div class="field" style="margin-top:14px">
+        <label class="field-label">退货地址</label>
+        <textarea class="textarea" id="fReturnAddr" rows="2" placeholder="买家退货时展示的收件地址">广东省深圳市宝安区福永街道跨境电商产业园 B 栋 5 楼</textarea>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><div class="panel-title">AI 自动化偏好</div></div>
+      <div class="form-grid">
+        <div class="field">
+          <label class="field-label">默认发布语言</label>
+          <select class="select" id="fLang">
+            <option value="en">English（英语）</option>
+            <option value="es">Español（西班牙语）</option>
+            <option value="fr">Français（法语）</option>
+            <option value="de">Deutsch（德语）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">目标站点</label>
+          <select class="select" id="fSite">
+            <option>美国站</option>
+            <option>英国站</option>
+            <option>德国站</option>
+            <option>东南亚站</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">差评预警阈值</label>
+          <select class="select" id="fAlert">
+            <option value="3">出现 3 条及以上差评时提醒</option>
+            <option value="5">出现 5 条及以上差评时提醒</option>
+            <option value="10">出现 10 条及以上差评时提醒</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">标题字数上限</label>
+          <input class="input" id="fTitleMax" type="number" min="40" max="200" value="120">
+        </div>
+      </div>
+
+      <div class="rule-check" style="margin-top:16px">
+        <label class="row"><input type="checkbox" id="cAlert" checked><span>开启买家差评自动预警</span></label>
+        <label class="row"><input type="checkbox" id="cCopy" checked><span>识别图片后自动生成营销文案</span></label>
+        <label class="row"><input type="checkbox" id="cTrans" checked><span>商品标题自动翻译为目标语言</span></label>
+        <label class="row"><input type="checkbox" id="cImport"><span>AI 识别完成后自动上架（跳过人工确认）</span></label>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><div class="panel-title">本地数据管理</div></div>
+    <p class="panel-note">全部业务数据保存在本机浏览器的 localStorage 中。清空后，AI 生成的商品、订单状态修改、购物车与收货地址等记录将恢复为初始样例。</p>
+    <div class="result-actions">
+      <button class="button secondary" type="button" id="btnExport">导出当前数据（JSON）</button>
+      <button class="button danger-soft" type="button" id="btnClear">清空本地业务数据</button>
+    </div>
+    <div class="small-text muted" id="dataInfo" style="margin-top:10px"></div>
+  </section>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+(function () {
+  "use strict";
+  var K = "md_system_settings";
+  var IDS = ["fShopName","fEmail","fShipFrom","fCarrier","fReturnAddr","fLang","fSite","fAlert","fTitleMax"];
+  var CKS = ["cAlert","cCopy","cTrans","cImport"];
+
+  function $(id){ return document.getElementById(id); }
+  function read(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function write(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+
+  function toast(t){
+    var e=$("toast"); if(!e) return;
+    e.textContent=t; e.className="toast show";
+    clearTimeout(e._t); e._t=setTimeout(function(){ e.className="toast"; },1800);
+  }
+
+  function load(){
+    var d = read(K, null);
+    if(!d) return;
+    for(var i=0;i<IDS.length;i++){
+      var el=$(IDS[i]); if(!el) continue;
+      if(d[IDS[i]] != null) el.value = d[IDS[i]];
+    }
+    for(var j=0;j<CKS.length;j++){
+      var c=$(CKS[j]); if(!c) continue;
+      if(d[CKS[j]] != null) c.checked = !!d[CKS[j]];
+    }
+  }
+
+  function collect(){
+    var o={};
+    for(var i=0;i<IDS.length;i++){
+      var el=$(IDS[i]); if(el) o[IDS[i]] = el.value;
+    }
+    for(var j=0;j<CKS.length;j++){
+      var c=$(CKS[j]); if(c) o[CKS[j]] = c.checked;
+    }
+    o.savedAt = new Date().toLocaleString("zh-CN");
+    return o;
+  }
+
+  function info(){
+    var n=0, size=0;
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k.indexOf("md_")===0){ n++; size += (localStorage.getItem(k)||"").length; }
+    }
+    var el=$("dataInfo");
+    if(el) el.textContent = "当前浏览器已保存 " + n + " 项业务数据，约 " + (size/1024).toFixed(1) + " KB。";
+  }
+
+  $("btnSave").addEventListener("click", function(){
+    var name=$("fShopName").value.trim();
+    if(!name){ toast("店铺名称不能为空"); $("fShopName").focus(); return; }
+    var mail=$("fEmail").value.trim();
+    if(mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){ toast("客服邮箱格式不正确"); $("fEmail").focus(); return; }
+    var tm=parseInt($("fTitleMax").value,10);
+    if(!(tm>=40 && tm<=200)){ toast("标题字数上限需在 40~200 之间"); $("fTitleMax").focus(); return; }
+    write(K, collect());
+    toast("设置已保存");
+    info();
+  });
+
+  $("btnReset").addEventListener("click", function(){
+    var d = read(K, null);
+    if(!d){ toast("暂无可重置的已保存设置"); return; }
+    load();
+    toast("已还原为上次保存的设置");
+  });
+
+  $("btnExport").addEventListener("click", function(){
+    var out={};
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k.indexOf("md_")===0){ try{ out[k]=JSON.parse(localStorage.getItem(k)); }catch(e){ out[k]=localStorage.getItem(k); } }
+    }
+    var blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="md_data_" + Date.now() + ".json";
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); },3000);
+    toast("已导出 " + Object.keys(out).length + " 项数据");
+  });
+
+  $("btnClear").addEventListener("click", function(){
+    if(!confirm("确认清空本地业务数据？\n\n将删除 AI 生成的商品、订单状态修改、购物车、地址等全部本地记录，此操作不可撤销。")) return;
+    var keys=[];
+    for(var i=0;i<localStorage.length;i++){
+      var k=localStorage.key(i);
+      if(k.indexOf("md_")===0 && k!==K) keys.push(k);
+    }
+    for(var j=0;j<keys.length;j++) localStorage.removeItem(keys[j]);
+    toast("已清空 " + keys.length + " 项本地数据");
+    info();
+  });
+
+  load();
+  info();
+})();
+</script>
+
+<div id="vBadge">v21 · system_settings.html</div>
+</body>
+</html>

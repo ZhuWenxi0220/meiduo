@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品详情 · AI卖家中心</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<style>/* 页面内容区专用样式（外壳规则已剥离，统一由 app.css 接管） */
+.icon{flex:0 0 auto;vertical-align:middle;}/* 版本角标：仅用于确认浏览器加载的是哪一版文件，正式答辩前可整段删除 */
+#vBadge{position:fixed;right:10px;bottom:10px;z-index:9999;background:rgba(31,35,41,.82);color:#fff;
+font:11px/1.6 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',Arial,sans-serif;padding:4px 10px;
+border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>美多<span class="brand-accent">跨境</span><small>AI卖家中心</small></span>
+    </div>
+    <div class="seller-pill">卖家：哈萨克跨境优选店</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="appSidebar">
+<div class="nav-label">工作台导航</div>
+<nav>
+  <a class="nav-link" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>经营概览</span></a>
+  <a class="nav-link" href="ai_workbench.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>AI 智能发布</span></a>
+  <a class="nav-link" href="ai_copywriter.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg><span>AI 文案生成</span></a>
+  <a class="nav-link" href="ai_image_recognition.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>AI 识图</span></a>
+  <a class="nav-link" href="ai_translate.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>AI 智能翻译</span></a>
+  <a class="nav-link" href="term_library.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>术语库</span></a>
+  <a class="nav-link" href="ai_sentiment_analysis.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>AI 情感分析</span></a>
+  <a class="nav-link" href="ai_batch_process.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>AI 批量处理</span></a>
+  <a class="nav-link" href="ai_history.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>历史记录</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="marketing_copy.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>营销文案库</span></a>
+  <a class="nav-link" href="product_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>商品管理</span></a>
+  <a class="nav-link active" href="product_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>商品详情</span></a>
+  <a class="nav-link" href="order_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>订单管理</span></a>
+  <a class="nav-link" href="shipping_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>发货管理</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="stats_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>数据看板</span></a>
+  <a class="nav-link" href="seller_profile.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>卖家资料</span></a>
+  <a class="nav-link" href="system_settings.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>系统设置</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="shop_preview.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>预览我的店铺</span></a>
+</nav>
+  </aside>
+
+<div>
+  <div style="background:#fff;border-radius:8px;padding:16px 20px;overflow:hidden;zoom:1;">
+        <a href="product_manage.html" style="float:left;color: #666;text-decoration:none;font-size:14px;">&larr; 返回商品列表</a>
+        <span style="float:right;font-size:14px;color:#999;">商品 ID：<b id="goodsId" style="color:#e1251b;">1</b></span>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:24px;margin-top:16px;overflow:hidden;zoom:1;">
+        <div style="float:left;width:380px;margin-right:28px;">
+          <div style="border:1px solid #f0f0f0;border-radius:6px;background:#fafafa;overflow:hidden;">
+            <img id="mainImg" src="images/goods/goods001.jpg"
+              style="display:block;width:100%;height:380px;object-fit:contain;">
+          </div>
+          <div id="thumbs" style="margin-top:10px;overflow:hidden;zoom:1;"></div>
+        </div>
+        <div style="overflow:hidden;zoom:1;">
+          <h2 id="dName" style="margin:0 0 6px;font-size:22px;">Gray-blue Knit Dress</h2>
+          <div id="dNameZh" style="color:#888;font-size:13px;line-height:1.8;margin-bottom:16px;">灰蓝色针织中长连衣裙，V 领修身版型，弹力罗纹面料，秋冬通勤或约会均可穿着，手感柔软不扎人。</div>
+          <div style="margin-bottom:18px;">
+            <span id="dPrice" style="font-size:28px;font-weight:bold;color:#e1251b;">$39.90</span>
+            <span id="dCurrency" style="font-size:14px;color:#999;margin-left:6px;">元</span>
+          </div>
+          <table style="width:100%;border-collapse:collapse;font-size:14px;color:#555;">
+            <tr>
+              <td style="padding:9px 0;width:92px;color:#999;">类目</td>
+              <td id="dCategory">女装 / 连衣裙</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 0;color:#999;">库存</td>
+              <td id="dStock">128 件</td>
+            </tr>
+            <tr>
+              <td style="padding:9px 0;color:#999;">状态</td>
+              <td id="dStatus"><span style="color:#2bb673;">● 在售</span></td>
+            </tr>
+            <tr>
+              <td style="padding:9px 0;color:#999;">上架时间</td>
+              <td id="dTime">2026-10-20 09:30</td>
+            </tr>
+          </table>
+          <div style="margin-top:24px;">
+            <a id="editLink" href="page_soon.html"
+              style="display:inline-block;background:#e1251b;color:#fff;text-decoration:none;padding:10px 26px;border-radius:22px;font-size:14px;margin-right:10px;">编辑商品</a>
+            <a id="previewLink" href="detail.html?id=1" target="_blank"
+              style="display:inline-block;background:#fff;color:#555;border:1px solid #ddd;text-decoration:none;padding:10px 26px;border-radius:22px;font-size:14px;margin-right:10px;">预览买家页</a>
+            <span id="btnOff"
+              style="display:inline-block;background:#fff;color:#e1251b;border:1px solid #f3c1be;padding:10px 26px;border-radius:22px;font-size:14px;cursor:pointer;">下架</span>
+          </div>
+        </div>
+      </div>
+       <div style="background:#fff;border-radius:8px;margin-top:16px;overflow:hidden;">
+        <div id="tabBar" style="border-bottom:1px solid #f0f0f0;padding:0 8px;overflow:hidden;zoom:1;">
+          <span data-tab="attrs" style="float:left;padding:14px 18px;font-size:15px;color:#e1251b;border-bottom:2px solid #e1251b;cursor:pointer;user-select:none;">AI 识别属性</span>
+          <span data-tab="trans" style="float:left;padding:14px 18px;font-size:15px;color:#555;border-bottom:2px solid transparent;cursor:pointer;user-select:none;">英文翻译</span>
+          <span data-tab="copies" style="float:left;padding:14px 18px;font-size:15px;color:#555;border-bottom:2px solid transparent;cursor:pointer;user-select:none;">营销文案</span>
+          <span data-tab="senti" style="float:left;padding:14px 18px;font-size:15px;color:#555;border-bottom:2px solid transparent;cursor:pointer;user-select:none;">情感分析</span>
+        </div>
+        <div id="tabBody" style="padding:22px 24px;min-height:300px;box-sizing:border-box;"></div>
+      </div>
+  </div>
+</div>
+
+<div id="toast" style="position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(0,0,0, .78);color:#fff;font-size:14px;padding:10px 20px;border-radius:20px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;"></div>
+
+<script type="text/javascript" src="js/demo_products.js"></script>
+<script type="text/javascript" src="js/seller_products.js"></script>
+<script>
+
+    var goodsList = [
+      {
+        id: 1, name: "Gray-blue Knit Dress", nameZh: "灰蓝色针织连衣裙",
+        price: 39.9, currency: "元", category: "女装 / 连衣裙",
+        stock: 128, status: "在售", publishTime: "2026-10-20 09:30",
+        images: ["images/goods/goods001.jpg", "images/goods/goods002.jpg",
+                 "images/goods/goods003.jpg", "images/goods/goods004.jpg"]
+      },
+      {
+        id: 2, name: "Wireless Bluetooth Earbuds", nameZh: "无线蓝牙耳机",
+        price: 25.5, currency: "元", category: "数码 / 耳机",
+        stock: 356, status: "在售", publishTime: "2026-10-19 15:12",
+        images: ["images/goods/goods005.jpg", "images/goods/goods006.jpg",
+                 "images/goods/goods007.jpg", "images/goods/goods008.jpg"]
+      },
+      {
+        id: 3, name: "Vintage Plaid Scarf", nameZh: "复古格纹围巾",
+        price: 12.8, currency: "元", category: "服饰配件 / 围巾",
+        stock: 89, status: "在售", publishTime: "2026-10-18 20:41",
+        images: ["images/goods/goods009.jpg", "images/goods/goods010.jpg",
+                 "images/goods/goods011.jpg", "images/goods/goods012.jpg"]
+      },
+      {
+        id: 4, name: "Minimalist Leather Crossbody Bag", nameZh: "极简皮质斜挎包",
+        price: 45, currency: "元", category: "箱包 / 斜挎包",
+        stock: 62, status: "在售", publishTime: "2026-10-17 11:05",
+        images: ["images/goods/goods001.jpg", "images/goods/goods003.jpg",
+                 "images/goods/goods005.jpg", "images/goods/goods007.jpg"]
+      },
+      {
+        id: 5, name: "Foldable Storage Box", nameZh: "便携折叠收纳箱",
+        price: 18.6, currency: "元", category: "家居 / 收纳",
+        stock: 0, status: "已下架", publishTime: "2026-10-15 09:20",
+        images: ["images/goods/goods002.jpg", "images/goods/goods004.jpg",
+                 "images/goods/goods006.jpg", "images/goods/goods008.jpg"]
+      },
+      {
+        id: 6, name: "Ceramic Coffee Mug Set", nameZh: "陶瓷咖啡杯套装",
+        price: 32, currency: "元", category: "家居 / 厨具",
+        stock: 210, status: "在售", publishTime: "2026-10-14 16:33",
+        images: ["images/goods/goods009.jpg", "images/goods/goods011.jpg",
+                 "images/goods/goods001.jpg", "images/goods/goods003.jpg"]
+      }
+    ];
+    var aiData = {
+      1: {
+        category: "服饰鞋包",
+        descZh: "灰蓝色针织中长连衣裙，V 领修身版型，弹力罗纹面料，秋冬通勤或约会均可穿着，手感柔软不扎人。",
+        descEn: "A gray-blue mid-length knit dress with a V-neck and a bodycon fit. Made of stretchy ribbed fabric, it is suitable for commuting or dates in autumn and winter, and feels soft without itching.",
+        copies: [
+          "This knit dress hugs your curves in all the right places. Grab yours before it sells out!",
+          "Soft, stretchy, and made for fall. The dress you will wear on repeat all season.",
+          "One dress, endless outfits. Link in bio for the gray-blue everyone is asking about."
+        ],
+        sentiment: "正面", score: 0.88,
+        reason: "买家普遍提到版型显瘦、面料柔软，少数提到尺码偏小。",
+        attrs: [
+          { k: "主色", v: "灰蓝色 / Gray-blue", conf: 96 },
+          { k: "材质", v: "针织 / Knit", conf: 93 },
+          { k: "领型", v: "圆领 / Crew Neck", conf: 91 },
+          { k: "版型", v: "修身 / Bodycon", conf: 88 }
+        ]
+      },
+      2: {
+        category: "数码家电",
+        descZh: "黑色入耳式无线蓝牙耳机，支持蓝牙 5.3，单次续航 6 小时，搭配充电盒总续航 30 小时，IPX5 防水。",
+        descEn: "Black in-ear wireless Bluetooth earbuds supporting Bluetooth 5.3, with 6 hours of playback per charge and 30 hours in total with the charging case. IPX5 water resistant.",
+        copies: [
+          "Crystal-clear sound and 30-hour battery. These earbuds go everywhere you go.",
+          "Gym, commute, study session - one pair handles it all. Tap the link!",
+          "No wires, no worries. Bluetooth 5.3 earbuds that actually stay in."
+        ],
+        sentiment: "正面", score: 0.91,
+        reason: "评论集中在音质清晰、续航长、连接稳定，整体评价积极。",
+        attrs: [
+          { k: "连接", v: "蓝牙 5.3 / Bluetooth 5.3", conf: 94 },
+          { k: "续航", v: "30 小时 / 30h", conf: 92 },
+          { k: "防水", v: "IPX5 / IPX5", conf: 89 },
+          { k: "充电", v: "Type-C / Type-C", conf: 95 }
+        ]
+      },
+      3: {
+        category: "服饰鞋包",
+        descZh: "复古格纹羊毛混纺围巾，180×30 厘米，红蓝棕三色可选，秋冬保暖百搭，触感柔软不刺痒。",
+        descEn: "A vintage plaid wool-blend scarf, 180 x 30 cm, available in red, blue, and brown. Warm and versatile for autumn and winter, with a soft, non-itchy touch.",
+        copies: [
+          "One scarf, three colors, endless outfits. Warm wool that never itches.",
+          "The plaid scarf your coat has been waiting for. Link in bio!",
+          "Cold mornings just got cozier. Grab the color everyone is buying."
+        ],
+        sentiment: "正面", score: 0.82,
+        reason: "多提到保暖不扎、颜色百搭，个别反馈颜色偏深。",
+        attrs: [
+          { k: "图案", v: "格纹 / Plaid", conf: 94 },
+          { k: "材质", v: "羊毛混纺 / Wool Blend", conf: 90 },
+          { k: "尺寸", v: "180×30cm / 180x30cm", conf: 87 },
+          { k: "季节", v: "秋冬 / Autumn-Winter", conf: 93 }
+        ]
+      },
+      4: {
+        category: "服饰鞋包",
+        descZh: "极简风头层牛皮斜挎包，22×16×7 厘米，磁扣开合，肩带可调节，可装手机、卡片和口红。",
+        descEn: "A minimalist genuine leather crossbody bag, 22 x 16 x 7 cm, with a magnetic closure and an adjustable strap. Fits a phone, cards, and lipstick.",
+        copies: [
+          "Small bag, big attitude. Fits your phone, cards, and lipstick with room to spare.",
+          "Genuine leather that looks better every day. The crossbody you will never leave home without.",
+          "Minimalist design, maximum style. Tap to see the full color range."
+        ],
+        sentiment: "正面", score: 0.79,
+        reason: "皮质和容量获好评，部分买家提到新包有味道。",
+        attrs: [
+          { k: "材质", v: "头层牛皮 / Genuine Leather", conf: 91 },
+          { k: "尺寸", v: "22×16×7cm / 22x16x7cm", conf: 89 },
+          { k: "闭合", v: "磁扣 / Magnetic", conf: 86 },
+          { k: "肩带", v: "可调节 / Adjustable", conf: 92 }
+        ]
+      },
+      5: {
+        category: "家居生活",
+        descZh: "便携折叠收纳箱，展开容量 60 升，折叠后仅 3 厘米厚，PP 加牛津布材质，可承重 30 公斤。",
+        descEn: "A foldable storage box that expands to 60 liters and folds to just 3 cm thick. Made of PP and Oxford fabric, it can hold up to 30 kg.",
+        copies: [
+          "One box, three uses - camping, car trunk, closet. Folds flat in seconds.",
+          "60 liters when you need it, 3 cm when you do not. Your closet will thank you.",
+          "Built to hold 30 kg without losing shape. The storage upgrade you did not know you needed."
+        ],
+        sentiment: "中性", score: 0.42,
+        reason: "容量和折叠便利性受认可，但卡扣偏松、承重一般的反馈较多，整体情绪中性偏消极。",
+        attrs: [
+          { k: "容量", v: "60 升 / 60L", conf: 94 },
+          { k: "折叠厚度", v: "3cm / 3cm", conf: 90 },
+          { k: "承重", v: "30kg / 30kg", conf: 88 },
+          { k: "材质", v: "PP + 牛津布 / PP + Oxford", conf: 85 }
+        ]
+      },
+      6: {
+        category: "家居生活",
+        descZh: "手工施釉陶瓷咖啡杯三件套，单杯容量 350 毫升，可微波炉加热、洗碗机清洗，釉色各不相同。",
+        descEn: "A set of three hand-glazed ceramic coffee mugs, 350 ml each. Microwave and dishwasher safe, with a unique glaze on every mug.",
+        copies: [
+          "Hand-glazed, no two alike. These mugs make every morning feel like a cafe.",
+          "Coffee tastes better in a mug that is one of a kind. Set of three, 350 ml each.",
+          "Microwave safe, dishwasher safe, and impossible to stop photographing. Link in bio!"
+        ],
+        sentiment: "正面", score: 0.93,
+        reason: "手感、颜值、包装均获好评，几乎无负面评价。",
+        attrs: [
+          { k: "材质", v: "陶瓷 / Ceramic", conf: 96 },
+          { k: "容量", v: "350ml / 350ml", conf: 93 },
+          { k: "工艺", v: "手工施釉 / Hand-glazed", conf: 90 },
+          { k: "适用", v: "微波炉·洗碗机 / Microwave & Dishwasher Safe", conf: 88 }
+        ]
+      }
+    };
+    var currentTab = "attrs";
+    var currentGoods = null;
+    var STATUS_COLOR = { "在售": "#2bb673", "已下架": "#999", "审核中": "#ff6000" };
+
+    function getId() {
+      var m = location.search.match(/[?&]id=([^&]+)/);
+      return m ? decodeURIComponent(m[1]) : "1";
+    }
+
+    /* 从统一商品库（MD_PRODUCT）转换一条，供商品管理跳转过来时使用 */
+    function fromMD(id) {
+      if (!window.MD_PRODUCT) return null;
+      var p = window.MD_PRODUCT.find(id);
+      if (!p) return null;
+      var imgs = [p.image];
+      for (var k = 1; k <= 3; k++) {
+        var n = ((k * 3 + 5) % 20) + 1;
+        imgs.push("images/goods/goods" + (n < 10 ? "0" + n : n) + ".jpg");
+      }
+      var CAT = { "3c": "数码 / 电子配件", "cloth": "服饰鞋包", "home": "家居生活",
+                  "beauty": "美妆个护", "food": "食品生鲜", "baby": "母婴玩具", "other": "跨境优选" };
+      return {
+        id: p.id,
+        name: p.name,
+        nameZh: p.name,
+        price: p.priceUsd,
+        currency: "元",
+        category: CAT[p.cat] || "跨境优选",
+        stock: window.MD_PRODUCT.stockOf(p.id),
+        status: window.MD_PRODUCT.stateOf(p.id) === "down" ? "已下架" : "在售",
+        publishTime: window.MD_PRODUCT.timeOf(p.id),
+        images: imgs
+      };
+    }
+
+    function fill(g) {
+      var ai = aiData[g.id] || {};
+      document.getElementById("goodsId").textContent = window.MD_PRODUCT ? window.MD_PRODUCT.spu(g.id) : g.id;
+      document.getElementById("dName").textContent = g.name;
+      document.getElementById("dNameZh").textContent = ai.descZh || g.nameZh || "";
+      document.getElementById("dPrice").textContent = "$" + g.price.toFixed(2);
+      document.getElementById("dCurrency").textContent = g.currency;
+      document.getElementById("dCategory").textContent = ai.category || g.category;
+      document.getElementById("dTime").textContent = g.publishTime;
+      document.getElementById("mainImg").src = g.images[0];
+
+      var stockEl = document.getElementById("dStock");
+      stockEl.textContent = g.stock + " 件";
+      stockEl.style.color = g.stock > 0 ? "#555" : "#e1251b";
+
+      document.getElementById("dStatus").innerHTML =
+        '<span style="color:' + (STATUS_COLOR[g.status] || "#999") + ';">● ' + g.status + '</span>';
+      updateOffBtn(g);
+    }
+    function updateOffBtn(g) {
+      var btn = document.getElementById("btnOff");
+      var off = g.status === "已下架";
+      btn.textContent = off ? "重新上架" : "下架";
+      btn.style.color = off ? "#2bb673" : "#e1251b";
+      btn.style.borderColor = off ? "#bfe6d2" : "#f3c1be";
+    }
+    function renderThumbs(g) {
+      var box = document.getElementById("thumbs");
+      var html = "";
+      for (var i = 0; i < g.images.length; i++) {
+        html += '<img class="thumb" src="' + g.images[i] + '" data-src="' + g.images[i] + '"'
+          + ' style="float:left;width:76px;height:76px;object-fit:cover;'
+          + 'border:2px solid ' + (i === 0 ? "#ff6000" : "#eee") + ';'
+          + 'border-radius:4px;margin-right:8px;cursor:pointer;box-sizing:border-box;">';
+      }
+      box.innerHTML = html;
+    }
+
+    document.getElementById("thumbs").addEventListener("click", function (e) {
+      if (e.target.tagName !== "IMG") return;
+      document.getElementById("mainImg").src = e.target.getAttribute("data-src");
+      var imgs = this.getElementsByTagName("img");
+      for (var i = 0; i < imgs.length; i++) {
+        imgs[i].style.borderColor = "#eee";
+      }
+      e.target.style.borderColor = "#ff6000";
+    });
+    var toastTimer = null;
+    function toast(msg) {
+      var el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.opacity = "1";
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { el.style.opacity = "0"; }, 1600);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+
+    function copyText(text) {
+      function done(ok) {
+        toast(ok ? "已复制到剪贴板" : "复制失败，请手动选中");
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          done(true);
+        }).catch(function () {
+          done(fallbackCopy(text));
+        });
+      } else {
+        done(fallbackCopy(text));
+      }
+    }
+    function confColor(v) {
+      return v >= 90 ? "#2bb673" : (v >= 80 ? "#ff6000" : "#e1251b");
+    }
+
+    function renderAttrs(g) {
+      var ai = aiData[g.id] || {};
+      var attrs = ai.attrs || [];
+      var html = '<div style="margin-bottom:18px;">'
+        + '<div style="font-size:13px;color:#999;margin-bottom:6px;">商品品类</div>'
+        + '<div style="font-size:15px;color:#333;">' + (ai.category || "-") + '</div>'
+        + '</div>'
+        + '<div style="margin-bottom:18px;">'
+        + '<div style="font-size:13px;color:#999;margin-bottom:6px;">中文原文描述</div>'
+        + '<div style="font-size:14px;color:#555;line-height:1.9;background:#f7f8fa;border-radius:6px;padding:12px 14px;">'
+        + (ai.descZh || "暂无描述") + '</div>'
+        + '</div>'
+        + '<div style="font-size:13px;color:#999;margin-bottom:8px;">AI 识别属性</div>';
+
+      if (!attrs.length) {
+        return html + '<div style="color:#999;padding:20px 0;text-align:center;">暂无识别结果</div>';
+      }
+      html += '<table style="width:100%;border-collapse:collapse;font-size:14px;">';
+      for (var i = 0; i < attrs.length; i++) {
+        var a = attrs[i];
+        html += '<tr>'
+          + '<td style="padding:12px 0;width:130px;color:#999;border-bottom:1px solid #f5f5f5;">' + a.k + '</td>'
+          + '<td style="padding:12px 0;border-bottom:1px solid #f5f5f5;">' + a.v + '</td>'
+          + '<td style="padding:12px 0;width:190px;border-bottom:1px solid #f5f5f5;">'
+          + '<div style="display:inline-block;width:110px;height:6px;background:#f0f0f0;border-radius:3px;vertical-align:middle;overflow:hidden;">'
+          + '<div style="width:' + a.conf + '%;height:100%;background:' + confColor(a.conf) + ';"></div>'
+          + '</div>'
+          + '<span style="margin-left:8px;color:#666;">' + a.conf + '%</span>'
+          + '</td>'
+          + '</tr>';
+      }
+      return html + '</table>';
+    }
+    function renderTrans(g) {
+      var ai = aiData[g.id] || {};
+      if (!ai.descEn) {
+        return '<div style="color:#999;padding:30px 0;text-align:center;">暂无翻译结果</div>';
+      }
+      return '<div style="font-size:13px;color:#999;margin-bottom:8px;">英文译文（对应中文原文描述）</div>'
+        + '<div style="background:#f7f8fa;border-radius:6px;padding:16px 18px;font-size:14px;color:#555;line-height:2;">'
+        + ai.descEn + '</div>';
+    }
+    function renderCopies(g) {
+      var ai = aiData[g.id] || {};
+      var list = ai.copies || [];
+      if (!list.length) {
+        return '<div style="color:#999;padding:30px 0;text-align:center;">暂无营销文案</div>';
+      }
+      var html = '<div style="font-size:13px;color:#999;margin-bottom:12px;">AI 生成 · TikTok 直播风格 · 每条不超过 20 词</div>';
+      for (var i = 0; i < list.length; i++) {
+        html += '<div style="border:1px solid #f0f0f0;border-radius:6px;padding:14px 16px;margin-bottom:12px;">'
+          + '<div style="overflow:hidden;zoom:1;margin-bottom:8px;">'
+          + '<span style="float:left;display:inline-block;font-size:12px;color:#ff6000;background:#fff5f0;border:1px solid #ffd6c2;border-radius:4px;padding:1px 8px;">文案 ' + (i + 1) + '</span>'
+          + '<span data-copy-idx="' + i + '" style="float:right;font-size:12px;color:#e1251b;cursor:pointer;user-select:none;">复制</span>'
+          + '</div>'
+          + '<div style="font-size:14px;color:#555;line-height:1.9;">' + list[i] + '</div>'
+          + '</div>';
+      }
+      return html;
+    }
+    function renderSenti(g) {
+      var ai = aiData[g.id] || {};
+      if (!ai.sentiment) {
+        return '<div style="color:#999;padding:30px 0;text-align:center;">暂无情感分析</div>';
+      }
+      var color = ai.sentiment === "正面" ? "#2bb673" : (ai.sentiment === "负面" ? "#e1251b" : "#f0a020");
+      var score = Number(ai.score) || 0;
+      var pct = Math.round(score * 100);
+
+      return '<div style="overflow:hidden;zoom:1;margin-bottom:18px;">'
+        + '<div style="float:left;width:90px;font-size:14px;color:#999;line-height:28px;">情感倾向</div>'
+        + '<div style="float:left;font-size:22px;font-weight:bold;color:' + color + ';line-height:28px;">' + ai.sentiment + '</div>'
+        + '</div>'
+        + '<div style="overflow:hidden;zoom:1;margin-bottom:18px;">'
+        + '<div style="float:left;width:90px;font-size:14px;color:#999;line-height:20px;">情感得分</div>'
+        + '<div style="float:left;width:260px;height:10px;background:#f0f0f0;border-radius:5px;overflow:hidden;margin:5px 12px 0 0;">'
+        + '<div style="width:' + pct + '%;height:100%;background:' + color + ';"></div>'
+        + '</div>'
+        + '<div style="float:left;font-size:14px;color:#333;line-height:20px;">' + score.toFixed(2) + '（' + pct + '%）</div>'
+        + '</div>'
+        + '<div style="font-size:14px;color:#999;margin-bottom:8px;">情感理由</div>'
+        + '<div style="font-size:14px;color:#555;line-height:1.9;background:#f7f8fa;border-radius:6px;padding:14px 16px;">'
+        + (ai.reason || "暂无") + '</div>';
+    }
+    function renderTab() {
+      if (!currentGoods) return;
+      var html;
+      if (currentTab === "attrs") {
+        html = renderAttrs(currentGoods);
+      } else if (currentTab === "trans") {
+        html = renderTrans(currentGoods);
+      } else if (currentTab === "copies") {
+        html = renderCopies(currentGoods);
+      } else if (currentTab === "senti") {
+        html = renderSenti(currentGoods);
+      } else {
+        html = '<div style="padding:40px 0;text-align:center;color:#999;">该模块内容将在下一步接入</div>';
+      }
+      document.getElementById("tabBody").innerHTML = html;
+    }
+
+    document.getElementById("tabBar").addEventListener("click", function (e) {
+      var t = e.target.getAttribute("data-tab");
+      if (!t) return;
+      currentTab = t;
+      var tabs = this.getElementsByTagName("span");
+      for (var i = 0; i < tabs.length; i++) {
+        var on = tabs[i].getAttribute("data-tab") === t;
+        tabs[i].style.color = on ? "#e1251b" : "#555";
+        tabs[i].style.borderBottom = on ? "2px solid #e1251b" : "2px solid transparent";
+      }
+      renderTab();
+    });
+    document.getElementById("tabBody").addEventListener("click", function (e) {
+      var idx = e.target.getAttribute("data-copy-idx");
+      if (idx === null) return;
+      var list = (aiData[currentGoods.id] && aiData[currentGoods.id].copies) || [];
+      var content = list[Number(idx)];
+      if (!content) return;
+      copyText(content);
+    });
+     document.getElementById("btnOff").addEventListener("click", function () {
+      if (!currentGoods) return;
+      currentGoods.status = currentGoods.status === "在售" ? "已下架" : "在售";
+      fill(currentGoods);
+      toast(currentGoods.status === "在售" ? "已重新上架" : "商品已下架");
+    });
+    (function init() {
+      var id = getId();
+      var g = null;
+      for (var i = 0; i < goodsList.length; i++) {
+        if (String(goodsList[i].id) === String(id)) { g = goodsList[i]; break; }
+      }
+      if (!g) g = fromMD(id);
+      if (!g) g = goodsList[0];
+
+      fill(g);
+        renderThumbs(g);
+        var pid = String(g.id).replace(/^spu-/, "");
+        document.getElementById("previewLink").href = /^\d+$/.test(pid) ? "detail.html?id=" + pid : "index.html";
+        document.getElementById("editLink").href = "product_edit.html?id=" + encodeURIComponent(g.id);
+        currentGoods = g;
+        renderTab();
+      })();
+  
+</script>
+<div id="vBadge">v21 · product_detail.html</div>
+</body>
+</html>

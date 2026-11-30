@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的店铺 · 美多跨境 AI 卖家中心</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font:14px/1.6 -apple-system,BlinkMacSystemFont,"Microsoft YaHei",Arial,sans-serif;color:#333;background:#f5f6f8;-webkit-font-smoothing:antialiased}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+.wrap{width:min(1200px,calc(100% - 40px));margin:0 auto}
+
+/* 顶部提示条 */
+.shop-top{background:#1f242b;color:#c9d0d9;font-size:13px}
+.shop-top .wrap{display:flex;align-items:center;justify-content:space-between;height:42px}
+.shop-top a{color:#fff;font-weight:500}
+.shop-top a:hover{color:#ffb08a}
+.shop-top .tip{color:#8d97a3}
+
+/* 店铺头部 */
+.shop-hero{background:linear-gradient(135deg,#e1251b 0%,#c2185b 100%);color:#fff;padding:32px 0 34px}
+.hero-inner{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.shop-logo{width:84px;height:84px;border-radius:16px;background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:34px;font-weight:700;flex:0 0 auto;letter-spacing:2px}
+.shop-info{flex:1;min-width:280px}
+.shop-info h1{font-size:24px;font-weight:700;letter-spacing:.5px}
+.shop-meta{display:flex;gap:22px;margin-top:10px;font-size:13px;color:rgba(255,255,255,.9);flex-wrap:wrap}
+.shop-meta b{font-size:16px;color:#fff;margin:0 2px}
+.shop-tags{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.shop-tags i{font-style:normal;font-size:12px;padding:3px 10px;border-radius:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28)}
+.hero-search{display:flex;flex:0 0 auto;background:#fff;border-radius:6px;overflow:hidden;height:40px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+.hero-search input{width:230px;border:0;outline:none;padding:0 14px;font:inherit;font-size:13px;color:#333}
+.hero-search button{border:0;background:#ff6a00;color:#fff;padding:0 22px;font:inherit;font-size:13px;cursor:pointer}
+.hero-search button:hover{background:#ff8124}
+
+/* 类目导航 */
+.cats{background:#fff;border-bottom:1px solid #ecedf0;position:sticky;top:0;z-index:9;box-shadow:0 1px 6px rgba(20,25,35,.04)}
+.cats .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 0}
+.cat{flex:0 0 auto;padding:8px 16px;border-radius:18px;font-size:13px;color:#5d6672;cursor:pointer;border:1px solid transparent;transition:.16s;white-space:nowrap}
+.cat:hover{background:#fff4ef;color:#e1251b}
+.cat.on{background:#e1251b;color:#fff;border-color:#e1251b;font-weight:500}
+
+/* 商品区 */
+main{padding:26px 0 50px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.sec-head h2{font-size:18px;font-weight:600}
+.sec-head span{font-size:13px;color:#9aa0a8}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border:1px solid #f0f1f4;border-radius:8px;overflow:hidden;transition:.18s;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 6px 22px rgba(20,25,35,.1);transform:translateY(-2px);border-color:#ffd9c7}
+.thumb{height:196px;background:#fafbfc;display:grid;place-items:center;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.card-body{padding:11px 13px 14px;display:flex;flex-direction:column;flex:1}
+.card-name{font-size:13px;line-height:1.5;color:#2f3742;height:39px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card-sub{font-size:11px;color:#9aa0a8;margin-top:5px;height:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.card-price{margin-top:9px;color:#e1251b;font-weight:700;font-size:19px}
+.card-price em{font-style:normal;font-size:13px;margin-right:1px}
+.card-foot{margin-top:7px;display:flex;justify-content:space-between;font-size:11px;color:#a8aeb8}
+.badge{position:absolute;margin:8px;padding:2px 7px;border-radius:3px;background:#fff0e8;color:#e1251b;font-size:11px;font-weight:500}
+.card{position:relative}
+.empty{display:none;text-align:center;padding:70px 20px;color:#9aa0a8}
+.empty b{display:block;font-size:15px;color:#5d6672;margin-bottom:6px}
+
+footer{background:#1f242b;color:#8d97a3;font-size:12px;padding:22px 0;text-align:center}
+footer a{color:#c9d0d9;margin:0 8px}
+footer a:hover{color:#fff}
+</style>
+</head>
+<body>
+
+<div class="shop-top">
+  <div class="wrap">
+    <a href="index.html">← 返回卖家中心</a>
+    <span class="tip">买家视角 · 这里展示的是已上架商品</span>
+  </div>
+</div>
+
+<section class="shop-hero">
+  <div class="wrap hero-inner">
+    <div class="shop-logo">哈</div>
+    <div class="shop-info">
+      <h1 id="shopName">哈萨克跨境优选店</h1>
+      <div class="shop-meta">
+        <span>店铺评分 <b>4.9</b></span>
+        <span>在售商品 <b id="cntGoods">0</b></span>
+        <span>粉丝 <b>1,286</b></span>
+        <span>2019 年开店</span>
+      </div>
+      <div class="shop-tags">
+        <i>7 天无理由退换</i>
+        <i>全球包邮</i>
+        <i>AI 智能上新</i>
+        <i>48 小时发货</i>
+      </div>
+    </div>
+    <div class="hero-search">
+      <input id="kw" type="text" placeholder="搜索本店商品">
+      <button type="button" id="btnSearch">搜索</button>
+    </div>
+  </div>
+</section>
+
+<nav class="cats"><div class="wrap" id="cats"></div></nav>
+
+<main>
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="secTitle">全部商品</h2>
+      <span id="secCnt"></span>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty"><b>没有找到商品</b>换个关键词，或切回「全部」看看</div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="index.html">卖家中心</a>
+    <a href="product_manage.html">商品管理</a>
+    <a href="order_manage.html">订单管理</a>
+    <div style="margin-top:8px">多模态跨境电商商品智能处理系统 · 演示店铺</div>
+  </div>
+</footer>
+
+<script type="text/javascript" src="js/demo_products.js"></script>
+<script type="text/javascript" src="js/seller_products.js"></script>
+<script>
+(function () {
+  "use strict";
+
+  var CAT_NAME = {
+    "3c": "数码", cloth: "服装", beauty: "美妆", food: "食品",
+    home: "家居", baby: "母婴", sports: "运动", bag: "箱包",
+    pet: "宠物用品", jewelry: "珠宝配饰", other: "其他"
+  };
+
+  var curCat = "all";
+  var curKw = "";
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function storeName() {
+    try {
+      var p = JSON.parse(localStorage.getItem("md_seller_profile") || "null");
+      if (p && p.fShopName) return p.fShopName;
+    } catch (e) {}
+    return "哈萨克跨境优选店";
+  }
+
+  /* 只取已上架商品 */
+  function shelf() {
+    var P = window.MD_PRODUCT;
+    if (!P) return [];
+    return P.all().filter(function (g) {
+      return P.stateOf(g.id) !== "down";
+    });
+  }
+
+  function renderCats(list) {
+    var seen = {}, order = [], i, c;
+    for (i = 0; i < list.length; i++) {
+      c = list[i].cat || "other";
+      if (!seen[c]) { seen[c] = 1; order.push(c); }
+    }
+    var html = '<div class="cat' + (curCat === "all" ? " on" : "") + '" data-cat="all">全部</div>';
+    for (i = 0; i < order.length; i++) {
+      c = order[i];
+      html += '<div class="cat' + (curCat === c ? " on" : "") + '" data-cat="' + esc(c) + '">' +
+        esc(CAT_NAME[c] || c) + "</div>";
+    }
+    $("cats").innerHTML = html;
+  }
+
+  function card(g) {
+    var price = (g.priceUsd != null && !isNaN(parseFloat(g.priceUsd))) ? parseFloat(g.priceUsd).toFixed(2) : "—";
+    var sold = g.sold || "0";
+    var cmt = g.comments || 0;
+    var link = "product_detail.html?id=" + encodeURIComponent(g.id);
+    var hot = parseFloat(String(sold).replace(/[^\d.]/g, "")) > 5000 ? '<span class="badge">热销</span>' : "";
+    return '<a class="card" href="' + link + '">' + hot +
+      '<div class="thumb"><img src="' + esc(g.image || "images/goods/goods013.jpg") + '" alt="' + esc(g.name) + '" loading="lazy"></div>' +
+      '<div class="card-body">' +
+      '<div class="card-name">' + esc(g.name) + "</div>" +
+      '<div class="card-sub">' + esc(String(g.sub || "").split("·")[0].trim()) + "</div>" +
+      '<div class="card-price"><em>¥</em>' + price + "</div>" +
+      '<div class="card-foot"><span>已售 ' + esc(sold) + "</span><span>" + cmt + " 条评价</span></div>" +
+      "</div></a>";
+  }
+
+  function render() {
+    var list = shelf();
+    var pool = list.filter(function (g) {
+      if (curCat !== "all" && (g.cat || "other") !== curCat) return false;
+      if (!curKw) return true;
+      var hay = (g.name + " " + (g.sub || "") + " " + (g.cat || "")).toLowerCase();
+      return hay.indexOf(curKw) >= 0;
+    });
+
+    $("grid").innerHTML = pool.map(card).join("");
+    $("empty").style.display = pool.length ? "none" : "block";
+    $("secTitle").textContent = curCat === "all" ? "全部商品" : (CAT_NAME[curCat] || curCat);
+    $("secCnt").textContent = "共 " + pool.length + " 件";
+    $("cntGoods").textContent = list.length;
+
+    renderCats(list);
+  }
+
+  $("cats").addEventListener("click", function (e) {
+    var t = e.target.closest(".cat");
+    if (!t) return;
+    curCat = t.getAttribute("data-cat");
+    render();
+  });
+
+  $("btnSearch").addEventListener("click", function () {
+    curKw = $("kw").value.trim().toLowerCase();
+    render();
+  });
+
+  $("kw").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") { curKw = this.value.trim().toLowerCase(); render(); }
+  });
+
+  $("shopName").textContent = storeName();
+  render();
+})();
+</script>
+
+<div id="vBadge">v21 · shop_preview.html</div>
+</body>
+</html>

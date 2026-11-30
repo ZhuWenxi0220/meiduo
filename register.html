@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册账号 - 美多跨境 AI卖家中心</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<style>
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg-page); }
+
+  .login-wrap { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+
+  .brand {
+    position: relative;
+    background: linear-gradient(140deg, #FF6000 0%, #FF8A3D 55%, #FFA45C 100%);
+    color: #fff; padding: 56px 64px;
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden;
+  }
+  .brand::before { content:""; position:absolute; width:480px; height:480px; border-radius:50%;
+    background:rgba(255,255,255,.10); top:-160px; right:-140px; }
+  .brand::after { content:""; position:absolute; width:320px; height:320px; border-radius:50%;
+    background:rgba(255,255,255,.08); bottom:-120px; left:-80px; }
+  .brand__logo { display:flex; align-items:center; gap:12px; position:relative; z-index:1; }
+  .brand__mark { width:40px; height:40px; border-radius:10px; background:rgba(255,255,255,.22);
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; }
+  .brand__name { font-size:17px; font-weight:600; letter-spacing:.5px; }
+  .brand__main { position:relative; z-index:1; }
+  .brand__title { font-size:34px; font-weight:700; line-height:1.35; margin-bottom:16px; color:#fff; }
+  .brand__sub { font-size:15px; line-height:1.8; color:rgba(255,255,255,.92); margin-bottom:40px; max-width:440px; }
+  .brand__points { display:flex; flex-direction:column; gap:18px; }
+  .brand__point { display:flex; gap:14px; align-items:flex-start; }
+  .brand__point-icon { width:34px; height:34px; flex:0 0 34px; border-radius:9px;
+    background:rgba(255,255,255,.20); display:flex; align-items:center; justify-content:center; }
+  .brand__point-icon svg { width:18px; height:18px; stroke:#fff; fill:none; stroke-width:1.8; }
+  .brand__point-title { font-size:15px; font-weight:600; margin-bottom:2px; color:#fff; }
+  .brand__point-desc { font-size:13px; color:rgba(255,255,255,.82); line-height:1.6; }
+  .brand__foot { position:relative; z-index:1; font-size:12px; color:rgba(255,255,255,.7); }
+
+  .panel { display:flex; align-items:center; justify-content:center; padding:40px 24px; background:var(--bg-card); }
+  .panel__inner { width:100%; max-width:400px; }
+  .panel__title { font-size:26px; font-weight:700; color:var(--text-title); margin-bottom:8px; }
+  .panel__desc { font-size:14px; color:var(--text-secondary); margin-bottom:26px; }
+
+  .role-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px; background:var(--border-light);
+    padding:4px; border-radius:var(--radius-md); margin-bottom:24px; }
+  .role-tab { height:40px; border:none; background:transparent; border-radius:var(--radius-sm);
+    font-family:var(--font-sans); font-size:14px; color:var(--text-secondary); cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:6px; transition:all .18s; }
+  .role-tab svg { width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.8; }
+  .role-tab.active { background:var(--bg-card); color:var(--color-primary); font-weight:600;
+    box-shadow:0 1px 3px rgba(0,0,0,.08); }
+
+  .field { position:relative; margin-bottom:16px; }
+  .field__icon { position:absolute; left:12px; top:50%; transform:translateY(-50%);
+    width:18px; height:18px; stroke:var(--text-disabled); fill:none; stroke-width:1.8; pointer-events:none; }
+  .field .c-input { padding-left:38px; height:44px; font-size:14px; width:100%; box-sizing:border-box; }
+  .field--code .c-input { padding-right:118px; }
+  .code-btn { position:absolute; right:6px; top:6px; height:32px; padding:0 12px;
+    border:1px solid var(--color-primary); background:#fff; color:var(--color-primary);
+    border-radius:var(--radius-sm); font-size:12px; font-family:var(--font-sans); cursor:pointer; }
+  .code-btn:disabled { border-color:var(--border-base); color:var(--text-disabled); cursor:not-allowed; }
+
+  .agree { display:flex; align-items:flex-start; gap:8px; margin:18px 0 20px; font-size:12px;
+    color:var(--text-secondary); line-height:1.6; }
+  .agree input { margin-top:2px; width:14px; height:14px; accent-color:var(--color-primary); flex:0 0 14px; }
+  .agree a { color:var(--color-primary); text-decoration:none; }
+
+  .msg { font-size:13px; min-height:20px; margin-bottom:12px; }
+  .msg.err { color:var(--color-danger); }
+  .msg.ok { color:var(--color-success); }
+
+  .submit-btn { width:100%; height:46px; border:none; border-radius:var(--radius-md);
+    background:var(--color-primary); color:#fff; font-size:15px; font-weight:600;
+    font-family:var(--font-sans); cursor:pointer; transition:background .15s; }
+  .submit-btn:hover { background:var(--color-primary-hover); }
+  .submit-btn:disabled { background:var(--text-disabled); cursor:not-allowed; }
+
+  .alt-actions { margin-top:20px; text-align:center; font-size:13px; color:var(--text-secondary); }
+  .alt-actions a { color:var(--color-primary); text-decoration:none; font-weight:500; }
+
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="login-wrap">
+  <aside class="brand">
+    <div class="brand__logo">
+      <div class="brand__mark">AI</div>
+      <div class="brand__name">美多跨境 · AI卖家中心</div>
+    </div>
+    <div class="brand__main">
+      <div class="brand__title">加入美多跨境<br>让 AI 帮你把商品卖到全球</div>
+      <div class="brand__sub">拍一张图，自动生成英文标题、五点描述和营销文案。不用懂外语，也能开店做跨境。</div>
+      <div class="brand__points">
+        <div class="brand__point">
+          <div class="brand__point-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+          <div>
+            <div class="brand__point-title">多模态识别</div>
+            <div class="brand__point-desc">上传商品图，自动识别材质、颜色、品类</div>
+          </div>
+        </div>
+        <div class="brand__point">
+          <div class="brand__point-icon"><svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20"/></svg></div>
+          <div>
+            <div class="brand__point-title">四元组输出</div>
+            <div class="brand__point-desc">标题 / 卖点 / 关键词 / 类目一次生成</div>
+          </div>
+        </div>
+        <div class="brand__point">
+          <div class="brand__point-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+          <div>
+            <div class="brand__point-title">数据不出内网</div>
+            <div class="brand__point-desc">本地模型推理，商品图片不上传第三方</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="brand__foot">© 2026 美多跨境 · 四川大学信息系统设计与分析课程项目</div>
+  </aside>
+
+  <main class="panel">
+    <div class="panel__inner">
+      <div class="panel__title">创建账号</div>
+      <div class="panel__desc">选择你的身份，开始使用 AI 卖家工作台</div>
+
+      <div class="role-tabs">
+        <button class="role-tab active" data-role="seller" type="button">
+          <svg viewBox="0 0 24 24"><path d="M3 9h18l-1.5 11h-15L3 9z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          我是卖家
+        </button>
+        <button class="role-tab" data-role="buyer" type="button">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 12 0v2"/></svg>
+          我是买家
+        </button>
+      </div>
+
+      <form id="regForm" novalidate>
+        <div class="field">
+          <svg class="field__icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a6 6 0 0 1 12 0v2"/></svg>
+          <input class="c-input" id="username" type="text" placeholder="用户名（4-16 位字母或数字）" autocomplete="username">
+        </div>
+
+        <div class="field hidden" id="shopField">
+          <svg class="field__icon" viewBox="0 0 24 24"><path d="M3 9h18l-1.5 11h-15L3 9z"/><path d="M8 9V6a4 4 0 0 1 8 0v3"/></svg>
+          <input class="c-input" id="shopname" type="text" placeholder="店铺名称（如：哈萨克跨境优选店）">
+        </div>
+
+        <div class="field">
+          <svg class="field__icon" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          <input class="c-input" id="mobile" type="tel" placeholder="手机号" maxlength="11">
+        </div>
+
+        <div class="field field--code">
+          <svg class="field__icon" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <input class="c-input" id="smscode" type="text" placeholder="短信验证码" maxlength="6">
+          <button class="code-btn" id="codeBtn" type="button">获取验证码</button>
+        </div>
+
+        <div class="field">
+          <svg class="field__icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <input class="c-input" id="password" type="password" placeholder="密码（6-20 位）" autocomplete="new-password">
+        </div>
+
+        <div class="field">
+          <svg class="field__icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><path d="m9 16 2 2 4-4"/></svg>
+          <input class="c-input" id="password2" type="password" placeholder="确认密码" autocomplete="new-password">
+        </div>
+
+        <div class="agree">
+          <input type="checkbox" id="agree">
+          <label for="agree">我已阅读并同意 <a href="page_soon.html">《用户服务协议》</a> 和 <a href="page_soon.html">《隐私政策》</a></label>
+        </div>
+
+        <div class="msg" id="msg"></div>
+
+        <button class="submit-btn" id="submitBtn" type="submit">注册</button>
+      </form>
+
+      <div class="alt-actions">已有账号？<a href="login.html">直接登录</a></div>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var role = 'seller';
+  var msg = document.getElementById('msg');
+  var codeBtn = document.getElementById('codeBtn');
+  var shopField = document.getElementById('shopField');
+
+  document.querySelectorAll('.role-tab').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.role-tab').forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      role = btn.dataset.role;
+      shopField.classList.toggle('hidden', role !== 'seller');
+    });
+  });
+
+  function show(text, type){
+    msg.textContent = text;
+    msg.className = 'msg ' + (type || '');
+  }
+
+  codeBtn.addEventListener('click', function(){
+    var mobile = document.getElementById('mobile').value.trim();
+    if (!/^1[3-9]\d{9}$/.test(mobile)) { show('请先填写正确的手机号', 'err'); return; }
+    var left = 60;
+    codeBtn.disabled = true;
+    codeBtn.textContent = left + ' 秒后重发';
+    show('验证码已发送（演示环境，任意 6 位数字均可）', 'ok');
+    var timer = setInterval(function(){
+      left--;
+      if (left <= 0) {
+        clearInterval(timer);
+        codeBtn.disabled = false;
+        codeBtn.textContent = '获取验证码';
+      } else {
+        codeBtn.textContent = left + ' 秒后重发';
+      }
+    }, 1000);
+  });
+
+  document.getElementById('regForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var username = document.getElementById('username').value.trim();
+    var shopname = document.getElementById('shopname').value.trim();
+    var mobile   = document.getElementById('mobile').value.trim();
+    var smscode  = document.getElementById('smscode').value.trim();
+    var pwd      = document.getElementById('password').value;
+    var pwd2     = document.getElementById('password2').value;
+    var agree    = document.getElementById('agree').checked;
+
+    if (!/^[A-Za-z0-9_]{4,16}$/.test(username)) { show('用户名需为 4-16 位字母、数字或下划线', 'err'); return; }
+    if (role === 'seller' && shopname.length < 2) { show('请填写店铺名称', 'err'); return; }
+    if (!/^1[3-9]\d{9}$/.test(mobile)) { show('手机号格式不正确', 'err'); return; }
+    if (!/^\d{6}$/.test(smscode)) { show('请填写 6 位短信验证码', 'err'); return; }
+    if (pwd.length < 6 || pwd.length > 20) { show('密码需为 6-20 位', 'err'); return; }
+    if (pwd !== pwd2) { show('两次输入的密码不一致', 'err'); return; }
+    if (!agree) { show('请先阅读并同意服务协议', 'err'); return; }
+
+    var btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = '注册中…';
+    show('注册成功，正在跳转登录…', 'ok');
+
+    try {
+      localStorage.setItem('md_role', role);
+      localStorage.setItem('md_username', username);
+      if (role === 'seller') localStorage.setItem('md_shop', shopname);
+    } catch (err) {}
+
+    setTimeout(function(){ location.href = 'login.html'; }, 1200);
+  });
+})();
+</script>
+</body>
+</html>

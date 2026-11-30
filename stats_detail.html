@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据看板 · AI卖家中心</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<style>/* 页面内容区专用样式（外壳规则已剥离，统一由 app.css 接管） */
+.icon{flex:0 0 auto;vertical-align:middle;}/* 版本角标：仅用于确认浏览器加载的是哪一版文件，正式答辩前可整段删除 */
+#vBadge{position:fixed;right:10px;bottom:10px;z-index:9999;background:rgba(31,35,41,.82);color:#fff;
+font:11px/1.6 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',Arial,sans-serif;padding:4px 10px;
+border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>美多<span class="brand-accent">跨境</span><small>AI卖家中心</small></span>
+    </div>
+    <div class="seller-pill">卖家：哈萨克跨境优选店</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="appSidebar">
+<div class="nav-label">工作台导航</div>
+<nav>
+  <a class="nav-link" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>经营概览</span></a>
+  <a class="nav-link" href="ai_workbench.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>AI 智能发布</span></a>
+  <a class="nav-link" href="ai_copywriter.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg><span>AI 文案生成</span></a>
+  <a class="nav-link" href="ai_image_recognition.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>AI 识图</span></a>
+  <a class="nav-link" href="ai_translate.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>AI 智能翻译</span></a>
+  <a class="nav-link" href="term_library.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>术语库</span></a>
+  <a class="nav-link" href="ai_sentiment_analysis.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>AI 情感分析</span></a>
+  <a class="nav-link" href="ai_batch_process.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>AI 批量处理</span></a>
+  <a class="nav-link" href="ai_history.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>历史记录</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="marketing_copy.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>营销文案库</span></a>
+  <a class="nav-link" href="product_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>商品管理</span></a>
+  <a class="nav-link" href="product_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>商品详情</span></a>
+  <a class="nav-link" href="order_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>订单管理</span></a>
+  <a class="nav-link" href="shipping_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>发货管理</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link active" href="stats_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>数据看板</span></a>
+  <a class="nav-link" href="seller_profile.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>卖家资料</span></a>
+  <a class="nav-link" href="system_settings.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>系统设置</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="shop_preview.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>预览我的店铺</span></a>
+</nav>
+  </aside>
+
+<div>
+     <div style="background:#fff;border-radius:8px;padding:16px 20px;overflow:hidden;zoom:1;">
+        <div style="float:left;">
+          <h2 style="margin:0 0 4px;font-size:18px;">&#128202; 数据看板</h2>
+          <div style="font-size:13px;color:#999;">曝光 · 点击 · 下单 · 成交额，实时掌握店铺表现</div>
+        </div>
+        <div style="float:right;line-height:34px;">
+          <span id="rangeBar" style="display:inline-block;margin-right:10px;">
+            <span data-range="7" style="display:inline-block;padding:6px 14px;border-radius:16px;font-size:13px;cursor:pointer;background:#e1251b;color:#fff;margin-right:6px;user-select:none;">近 7 天</span>
+            <span data-range="30" style="display:inline-block;padding:6px 14px;border-radius:16px;font-size:13px;cursor:pointer;background:#f4f5f7;color:#666;margin-right:6px;user-select:none;">近 30 天</span>
+            <span data-range="90" style="display:inline-block;padding:6px 14px;border-radius:16px;font-size:13px;cursor:pointer;background:#f4f5f7;color:#666;user-select:none;">近 90 天</span>
+          </span>
+          <select id="site" style="height:34px;padding:0 10px;border:1px solid #ddd;border-radius:6px;font-size: 13px;color:#333;vertical-align:middle;">
+            <option value="all">全部站点</option>
+            <option value="tiktok">TikTok</option>
+            <option value="amazon">Amazon</option>
+            <option value="site">独立站</option>
+          </select>
+        </div>
+      </div>
+       <div id="kpiBox" style="margin-top:16px;overflow:hidden;zoom:1;">
+        <div style="float:left;width:24%;margin-right:1.33%;background:#fff;border-radius:8px;padding:18px 20px;box-sizing:border-box;">
+          <div style="font-size:13px;color:#999;">曝光量</div>
+          <div style="font-size:26px;font-weight:bold;margin:8px 0 6px;">128,400</div>
+          <div style="font-size:13px;color:#2bb673;">&#8593; 12.5% 较上期</div>
+        </div>
+        <div style="float:left;width:24%;margin-right:1.33%;background:#fff;border-radius:8px;padding:18px 20px;box-sizing:border-box;">
+          <div style="font-size:13px;color:#999;">点击量</div>
+          <div style="font-size:26px;font-weight:bold;margin:8px 0 6px;">18,650</div>
+          <div style="font-size:13px;color:#2bb673;">&#8593; 8.2% 较上期</div>
+        </div>
+        <div style="float:left;width:24%;margin-right:1.33%;background:#fff;border-radius:8px;padding:18px 20px;box-sizing:border-box;">
+          <div style="font-size:13px;color:#999;">下单量</div>
+          <div style="font-size:26px;font-weight:bold;margin:8px 0 6px;">1,420</div>
+          <div style="font-size:13px;color:#e1251b;">&#8595; 3.1% 较上期</div>
+        </div>
+        <div style="float:left;width:24%;background:#fff; border-radius:8px;padding:18px 20px;box-sizing:border-box;">
+          <div style="font-size:13px;color:#999;">成交额（元）</div>
+          <div style="font-size:26px;font-weight:bold;margin:8px 0 6px;">$52,380</div>
+          <div style="font-size:13px;color:#2bb673;">&#8593; 15.6% 较上期</div>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:20px 24px;margin-top:16px;">
+        <div style="overflow:hidden;zoom:1;margin-bottom:10px;">
+          <div style="float:left;font-weight:bold;font-size:16px;">成交额趋势</div>
+          <div id="trendHint" style="float:right;font-size:13px;color:#999;">全部站点 · 近 7 天</div>
+        </div>
+        <div id="chart">
+          <svg viewBox="0 0 900 250" style="width:100%;height:auto;display:block;">
+            <defs>
+              <linearGradient id="areaFillStatic" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#e1251b" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#e1251b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="64" y1="16" x2="880" y2="16" stroke="#f0f0f0"/>
+            <line x1="64" y1="66.5" x2="880" y2="66.5" stroke="#f0f0f0"/>
+            <line x1="64" y1="117" x2="880" y2="117" stroke="#f0f0f0"/>
+            <line x1="64" y1="167.5" x2="880" y2="167.5" stroke="#f0f0f0"/>
+            <line x1="64" y1="218" x2="880" y2="218" stroke="#f0f0f0"/>
+            <text x="54" y="20" text-anchor="end" font-size="11" fill="#bbb">10,097</text>
+            <text x="54" y="70.5" text-anchor="end" font-size="11" fill="#bbb">7,573</text>
+            <text x="54" y="121" text-anchor="end" font-size="11" fill="#bbb">5,048</text>
+            <text x="54" y="171.5" text-anchor="end" font-size="11" fill="#bbb">2,524</text>
+            <text x="54" y="222" text-anchor="end" font-size="11" fill="#bbb">0</text>
+            <path d="M64 95.6 L200 80.2 L336 71.6 L472 77.0 L608 58.4 L744 53.2 L880 42.3 L880 218 L64 218 Z" fill="url(#areaFill)"/>
+            <path d="M64 95.6 L200 80.2 L336 71.6 L472 77.0 L608 58.4 L744 53.2 L880 42.3"
+              fill="none" stroke="#e1251b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <text x="64" y="242" text-anchor="middle" font-size="11" fill="#bbb">10/20</text>
+            <text x="200" y="242" text-anchor="middle" font-size="11" fill="#bbb">10/21</text>
+            <text x="336" y="242" text-anchor="middle" font-size="11" fill="#bbb">10/22</text>
+            <text x="472" y="242" text-anchor="middle" font-size="11" fill="#bbb">10/23</text>
+            <text x="608" y="242" text-anchor="middle" font-size="11" fill="#bbb">10/24</text>
+            <text x="744" y="242" text-anchor="middle" font-size="11" fill="#bbb">10/25</text>
+            <text x="880" y="242" text-anchor="middle" font-size="11" fill="#bbb">10/26</text>
+          </svg>
+        </div>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:20px 24px;margin-top:16px;">
+        <div style="font-weight:bold;font-size:16px;margin-bottom:14px;">商品表现明细</div>
+        <div id="tableBox"></div>
+      </div>
+  </div>
+</div>
+
+<script type="text/javascript" src="js/demo_products.js"></script>
+<script type="text/javascript" src="js/seller_products.js"></script>
+<script>
+
+  var RANGE_FACTOR = { "7": 1, "30": 3.8, "90": 10.5 };
+  var RANGE_POINTS = { "7": 7, "30": 30, "90": 30 };
+  var RANGE_LABEL = { "7": "近 7 天", "30": "近 30 天", "90": "近 90 天" };
+  var SITE_FACTOR = { all: 1, tiktok: 0.35, amazon: 0.5, site: 0.15 };
+  var SITE_NAME = { all: "全部站点", tiktok: "TikTok", amazon: "Amazon", site: "独立站" };
+
+  /* 商品数据来自商品库，保证与「商品管理」页一致 */
+  function seedOf(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = (h * 16777619) >>> 0;
+    }
+    return h;
+  }
+
+  var PRODUCTS = (function () {
+    var base = (window.MD_PRODUCT && window.MD_PRODUCT.all()) || [];
+    var out = [];
+    for (var i = 0; i < base.length && out.length < 10; i++) {
+      var g = base[i];
+      if (window.MD_PRODUCT.stateOf(g.id) === "down") continue;
+      var h = seedOf(String(g.id));
+      var nm = String(g.sub || g.name || "未命名商品").split("·")[0].trim();
+      out.push({
+        id: g.id,
+        name: nm,
+        exposure: 7200 + (h % 23000),
+        ctr: 0.098 + ((h >>> 5) % 72) / 1000,
+        conv: 0.052 + ((h >>> 11) % 58) / 1000,
+        price: g.priceUsd || 0
+      });
+    }
+    return out;
+  })();
+
+  var DELTA = {
+    "7": { exposure: 12.5, click: 8.2, order: -3.1, gmv: 15.6 },
+    "30": { exposure: 9.8, click: 6.4, order: 2.7, gmv: 11.3 },
+    "90": { exposure: 24.6, click: 18.9, order: 14.2, gmv: 31.8 }
+  };
+
+  var currentRange = "7";
+  var currentSite = "all";
+
+  function fmt(n) {
+    return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+
+  function money(n) {
+    return "$" + fmt(n);
+  }
+
+  function statFor(p, range, site) {
+    var f = RANGE_FACTOR[range] * SITE_FACTOR[site];
+    var exposure = Math.round(p.exposure * f);
+    var click = Math.round(exposure * p.ctr);
+    var order = Math.round(click * p.conv);
+    return { exposure: exposure, click: click, order: order, gmv: order * p.price };
+  }
+
+  function buildTrend(points, totalGmv) {
+    var weights = [];
+    var sum = 0;
+    for (var i = 0; i < points; i++) {
+      var w = 0.82 + 0.18 * Math.sin(i * 0.6) + 0.08 * Math.cos(i * 1.7);
+      weights.push(w);
+      sum += w;
+    }
+    var out = [];
+    for (var j = 0; j < points; j++) {
+      out.push(Math.round(totalGmv * weights[j] / sum));
+    }
+    return out;
+  }
+
+  function buildLabels(points, range) {
+    var step = Number(range) / points;
+    var labels = [];
+    var now = new Date();
+    for (var i = points - 1; i >= 0; i--) {
+      var d = new Date(now.getTime() - i * step * 86400000);
+      labels.push((d.getMonth() + 1) + "/" + d.getDate());
+    }
+    return labels;
+  }
+
+  function renderChart(points, labels) {
+    var w = 900, h = 250, padL = 64, padR = 20, padT = 16, padB = 32;
+    var n = points.length;
+    var innerW = w - padL - padR;
+    var innerH = h - padT - padB;
+    var max = Math.max.apply(null, points);
+    var top = max * 1.15 || 1;
+
+    function px(i) { return padL + (n === 1 ? innerW / 2 : i * innerW / (n - 1)); }
+    function py(v) { return padT + innerH - (v / top) * innerH; }
+
+    var line = "";
+    for (var i = 0; i < n; i++) {
+      line += (i === 0 ? "M" : "L") + px(i).toFixed(1) + " " + py(points[i]).toFixed(1) + " ";
+    }
+    var area = line + "L" + px(n - 1).toFixed(1) + " " + (padT + innerH) + " L" + px(0).toFixed(1) + " " + (padT + innerH) + " Z";
+
+    var grid = "";
+    for (var g = 0; g <= 4; g++) {
+      var y = padT + innerH * g / 4;
+      var val = top * (1 - g / 4);
+      grid += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '" stroke="#f0f0f0" stroke-width="1"/>'
+        + '<text x="' + (padL - 10) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-size="11" fill="#bbb">' + fmt(val) + '</text>';
+    }
+
+    var step = Math.max(1, Math.ceil(n / 7));
+    var xlabels = "";
+    for (var k = 0; k < n; k += step) {
+      xlabels += '<text x="' + px(k).toFixed(1) + '" y="' + (h - 8) + '" text-anchor="middle" font-size="11" fill="#bbb">' + labels[k] + '</text>';
+    }
+
+    return '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;">'
+      + '<defs><linearGradient id="areaFill" x1="0" y1="0" x2="0" y2="1">'
+      + '<stop offset="0%" stop-color="#e1251b" stop-opacity="0.22"/>'
+      + '<stop offset="100%" stop-color="#e1251b" stop-opacity="0"/>'
+      + '</linearGradient></defs>'
+      + grid
+      + '<path d="' + area + '" fill="url(#areaFill)"/>'
+      + '<path d="' + line + '" fill="none" stroke="#e1251b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
+      + xlabels
+      + '</svg>';
+  }
+
+  function renderKpi(sum, deltas) {
+    var items = [
+      { label: "曝光量", value: fmt(sum.exposure), delta: deltas.exposure },
+      { label: "点击量", value: fmt(sum.click), delta: deltas.click },
+      { label: "下单量", value: fmt(sum.order), delta: deltas.order },
+      { label: "成交额（元）", value: money(sum.gmv), delta: deltas.gmv }
+    ];
+    var html = "";
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var up = it.delta >= 0;
+      html += '<div style="float:left;width:24%;margin-right:' + (i < 3 ? "1.33%" : "0") + ';background:#fff;border-radius:8px;padding:18px 20px;box-sizing:border-box;">'
+        + '<div style="font-size:13px;color:#999;">' + it.label + '</div>'
+        + '<div style="font-size:26px;font-weight:bold;margin:8px 0 6px;">' + it.value + '</div>'
+        + '<div style="font-size:13px;color:' + (up ? "#2bb673" : "#e1251b") + ';">'
+        + (up ? "&#8593;" : "&#8595;") + " " + Math.abs(it.delta).toFixed(1) + '% 较上期</div>'
+        + '</div>';
+    }
+    document.getElementById("kpiBox").innerHTML = html;
+  }
+
+  function renderTable(range, site) {
+    var html = '<table style="width:100%;border-collapse:collapse;font-size:14px;">'
+      + '<thead><tr style="background:#fafafa;color:#999;font-size:13px;">'
+      + '<th style="text-align:left;padding:10px 12px;font-weight:normal;">商品</th>'
+      + '<th style="text-align:right;padding:10px 12px;font-weight:normal;">曝光</th>'
+      + '<th style="text-align:right;padding:10px 12px;font-weight:normal;">点击</th>'
+      + '<th style="text-align:right;padding:10px 12px;font-weight:normal;">点击率</th>'
+      + '<th style="text-align:right;padding:10px 12px;font-weight:normal;">下单</th>'
+      + '<th style="text-align:right;padding:10px 12px;font-weight:normal;">成交额</th>'
+      + '</tr></thead><tbody>';
+
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var p = PRODUCTS[i];
+      var s = statFor(p, range, site);
+      html += '<tr style="border-bottom:1px solid #f5f5f5;">'
+        + '<td style="padding:11px 12px;">' + p.name + '</td>'
+        + '<td style="padding:11px 12px;text-align:right;">' + fmt(s.exposure) + '</td>'
+        + '<td style="padding:11px 12px;text-align:right;">' + fmt(s.click) + '</td>'
+        + '<td style="padding:11px 12px;text-align:right;">' + (p.ctr * 100).toFixed(1) + '%</td>'
+        + '<td style="padding:11px 12px;text-align:right;">' + fmt(s.order) + '</td>'
+        + '<td style="padding:11px 12px;text-align:right;color:#e1251b;font-weight:bold;">' + money(s.gmv) + '</td>'
+        + '</tr>';
+    }
+    return html + '</tbody></table>';
+  }
+
+  function renderAll() {
+    var sum = { exposure: 0, click: 0, order: 0, gmv: 0 };
+    for (var i = 0; i < PRODUCTS.length; i++) {
+      var s = statFor(PRODUCTS[i], currentRange, currentSite);
+      sum.exposure += s.exposure;
+      sum.click += s.click;
+      sum.order += s.order;
+      sum.gmv += s.gmv;
+    }
+
+    renderKpi(sum, DELTA[currentRange]);
+
+    var points = RANGE_POINTS[currentRange];
+    var trend = buildTrend(points, sum.gmv);
+    document.getElementById("chart").innerHTML = renderChart(trend, buildLabels(points, currentRange));
+    document.getElementById("trendHint").textContent =
+      SITE_NAME[currentSite] + " · " + RANGE_LABEL[currentRange];
+    document.getElementById("tableBox").innerHTML = renderTable(currentRange, currentSite);
+  }
+
+  document.getElementById("rangeBar").addEventListener("click", function (e) {
+    var r = e.target.getAttribute("data-range");
+    if (!r) return;
+    currentRange = r;
+    var btns = this.getElementsByTagName("span");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-range") === r;
+      btns[i].style.background = on ? "#e1251b" : "#f4f5f7";
+      btns[i].style.color = on ? "#fff" : "#666";
+    }
+    renderAll();
+  });
+
+  document.getElementById("site").addEventListener("change", function () {
+    currentSite = this.value;
+    renderAll();
+  });
+
+  renderAll();
+
+</script>
+<div id="vBadge">v21 · stats_detail.html</div>
+</body>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>营销文案库 · AI卖家中心</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<style>/* 页面内容区专用样式（外壳规则已剥离，统一由 app.css 接管） */
+.icon{flex:0 0 auto;vertical-align:middle;}/* 版本角标：仅用于确认浏览器加载的是哪一版文件，正式答辩前可整段删除 */
+#vBadge{position:fixed;right:10px;bottom:10px;z-index:9999;background:rgba(31,35,41,.82);color:#fff;
+font:11px/1.6 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',Arial,sans-serif;padding:4px 10px;
+border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>美多<span class="brand-accent">跨境</span><small>AI卖家中心</small></span>
+    </div>
+    <div class="seller-pill">卖家：哈萨克跨境优选店</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="appSidebar">
+<div class="nav-label">工作台导航</div>
+<nav>
+  <a class="nav-link" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>经营概览</span></a>
+  <a class="nav-link" href="ai_workbench.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>AI 智能发布</span></a>
+  <a class="nav-link" href="ai_copywriter.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg><span>AI 文案生成</span></a>
+  <a class="nav-link" href="ai_image_recognition.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>AI 识图</span></a>
+  <a class="nav-link" href="ai_translate.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>AI 智能翻译</span></a>
+  <a class="nav-link" href="term_library.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>术语库</span></a>
+  <a class="nav-link" href="ai_sentiment_analysis.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>AI 情感分析</span></a>
+  <a class="nav-link" href="ai_batch_process.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>AI 批量处理</span></a>
+  <a class="nav-link" href="ai_history.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>历史记录</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link active" href="marketing_copy.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>营销文案库</span></a>
+  <a class="nav-link" href="product_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>商品管理</span></a>
+  <a class="nav-link" href="product_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>商品详情</span></a>
+  <a class="nav-link" href="order_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>订单管理</span></a>
+  <a class="nav-link" href="shipping_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>发货管理</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="stats_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>数据看板</span></a>
+  <a class="nav-link" href="seller_profile.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>卖家资料</span></a>
+  <a class="nav-link" href="system_settings.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>系统设置</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="shop_preview.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>预览我的店铺</span></a>
+</nav>
+  </aside>
+
+<div>
+      <div style="background:#fff;border-radius:8px;padding:24px;">
+        <h2 style="margin:0 0 6px;font-size:20px;">&#128172; 营销文案库</h2>
+        <p style="margin:0;color:#999;font-size:14px;">AI 生成的跨境营销文案统一管理、一键复用</p>
+      </div>
+      <div style="background:#fff;border-radius:8px;padding:16px 20px;margin-top:16px;overflow:hidden;zoom:1;">
+        <input id="kw" type="text" placeholder="搜索商品名 /文案关键词"
+          style="float:left;width:240px;height:36px;padding:0 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;box-sizing:border-box;outline:none;">
+        <select id="platform"
+          style="float:left;height:36px;margin-left:12px;padding:0 10px;border:1px solid #ddd;border-radius:6px;font-size:14px;color:#333;">
+          <option value="all">全部平台</option>
+          <option value="TikTok">TikTok</option>
+          <option value="Amazon">Amazon</option>
+          <option value="独立站">独立站</option>
+        </select>
+        <select id="language"
+          style="float:left;height:36px;margin-left:12px;padding:0 10px;border:1px solid #ddd;border-radius:6px;font-size:14px;color:#333;">
+          <option value="all">全部语言</option>
+          <option value="en">English</option>
+          <option value="zh">中文</option>
+        </select>
+        <select id="fav"
+          style="float:left;height:36px;margin-left:12px;padding:0 10px;border:1px solid #ddd;border-radius:6px;font-size:14px;color:#333;">
+          <option value="all">全部状态</option>
+          <option value="1">仅看收藏</option>
+        </select>
+        <div style="float:right;line-height:36px;font-size:14px;color:#999;">共 <b id="total"
+            style="color:#e1251b;">0</b> 条文案</div>
+      </div>
+      <div id="copyList" style="margin-top:16px; display:grid;grid-template-columns:repeat(3,1fr);gap:16px;"></div>
+    </div>
+</div>
+
+<div id="toast" style="position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:rgba(0,0,0,.78);color:#fff;font-size:14px;padding:10px 20px;border-radius:20px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:99;"></div>
+
+<script>
+
+      var copies = [
+        { id: 1, name: "Gray-blue Knit Dress", platform: "TikTok", lang: "en", fav: true, time: "2026-10-24  14:20",
+          content: "This knit dress is a must-have for fall! Soft, stretchy fabric that hugs your curves in all the right places. Grab yours before it sells out!"},
+        { id: 2, name: "Wireless Bluetooth Earbuds",platform: "Amazon", lang: "en", fav: false, time:"2026-10-24 11:05",
+          content: "Crystal-clear sound and 30-hour battery life. These earbuds are perfect for the gym, the commute, and everything in between." },
+        { id: 3, name: "复古格纹围巾", platform:"独立站", lang: "zh", fav: true, time: "2026-10-23 20:41",
+          content: "秋冬必备的格纹围巾，羊毛混纺不扎脖，一巾三色百搭不挑人，通勤和出游都能戴。" },
+        { id: 4, name: "Minimalist Leather Crossbody Bag", platform: "TikTok", lang: "en", fav: false, time: "2026-10-23 18:12",
+          content: "Small but mighty. This crossbody holds your phone, cards and lipstick without weighing you down. The everyday bag you will never leave home without." },
+        { id: 5, name: "便携折叠收纳箱", platform: "Amazon", lang: "zh", fav: false, time: "2026-10-22 16:38",
+          content: "露营、后备箱、衣柜三处都能用，展开 60 升，折叠只有一本书厚，承重 30 公斤不变形。" },
+        { id: 6, name: "Ceramic Coffee Mug Set", platform: "独立站", lang: "en", fav: true, time: "2026-10-22 10:09",
+          content: "Start your morning right with this hand-glazed mug set. Microwave and dishwasher safe, and it looks gorgeous on any desk." },
+        { id: 7, name: "Chunky Knit Beanie", platform: "TikTok", lang: "en", fav: false, time: "2026-10-21 21:30",
+          content: "One beanie, endless outfits. Warm, comfy, and cute enough for your feed. Link in bio before it sells out!" },
+        { id: 8, name: "Foldable Laptop Stand", platform: "Amazon", lang: "en", fav: false, time: "2026-10-21 15:47",
+          content: "Save your neck and your desk space. This aluminum stand folds flat, fits any laptop, and keeps things cool under pressure." },
+        { id: 9, name: "香薰蜡烛礼盒", platform: "独立站", lang: "zh", fav: false, time: "2026-10-20 19:55",
+          content: "三支不同香调，睡前一小时点上，房间里的味道能让人安静下来，送人和自用都合适。" }
+      ];
+      var state = { kw: "", platform: "all", lang: "all", fav: "all" };
+        function getFiltered() {
+          var res = [];
+          for (var i = 0; i < copies.length; i++) {
+            var c = copies[i];
+            if (state.platform !== "all" && c.platform !== state.platform) continue;
+            if (state.lang !== "all" && c.lang !== state.lang) continue;
+            if (state.fav === "1" && !c.fav) continue;
+            if (state.kw && (c.name + " " + c.content).toLowerCase().indexOf(state.kw) === -1) continue;
+            res.push(c);
+          }
+          return res;
+        }
+        function refresh() {
+          render(getFiltered());
+        }
+      function render(list) {
+        var box = document.getElementById("copyList");
+        document.getElementById("total").textContent = list.length;
+
+        if (!list.length) {
+          box.innerHTML = '<div style="background:#fff;border-radius:8px;padding:60px 0;text-align:center;color:#999;grid-column:1 / -1;">暂无符合条件的文案</div>';
+          return;
+        }
+
+        var html = "";
+        for (var i = 0; i < list.length; i++) {
+          var c = list[i];
+          html += '<div style="background:#fff;border-radius:8px;padding:18px;box-sizing:border-box;">'
+            + '<div style="font-size:15px;font-weight:bold;margin-bottom:8px;">' + c.name + '</div>'
+            + '<div style="margin-bottom:10px;">'
+            + '<span style="display:inline-block;font-size:12px;color:#ff6000;background:#fff5f0;border:1px solid #ffd6c2;border-radius:4px;padding:1px 8px;margin-right:6px;">' + c.platform + '</span>'
+            + '<span style="display:inline-block;font-size:12px;color:#888;background:#f4f5f7;border-radius:4px;padding:1px 8px;">' + (c.lang === "en" ? "English" : "中文") + '</span>'
+            + '</div>'
+            + '<div style="font-size:13px;color:#555;line-height:1.8;height:94px;overflow:hidden;">' + c.content + '</div>'
+            + '<div style="font-size:12px;color:#aaa;margin-top:10px;">' + c.time + '</div>'
+            + '<div style="border-top:1px solid #f2f2f2;margin-top:12px;padding-top:10px;overflow:hidden;zoom:1;">'
+            + '<span data-act="copy" data-id="' + c.id + '" style="float:left;font-size:12px;color:#666;cursor:pointer;margin-right:14px;user-select:none;">复制</span>'
+            + '<span data-act="fav" data-id="' + c.id + '" style="float:left;font-size:12px;color:' + (c.fav ? "#e1251b" : "#666") + ';cursor:pointer;margin-right:14px;user-select:none;">' + (c.fav ? "★ 已收藏" : "☆ 收藏") + '</span>'
+            + '<span data-act="regen" data-id="' + c.id + '" style="float:right;font-size:12px;color:#ff6000;cursor:pointer;user-select:none;">重新生成</span>'
+            + '</div>'
+            + '</div>';
+        }
+        box.innerHTML = html;
+      }
+      document.getElementById("kw").addEventListener("input", function () {
+          state.kw = this.value.trim().toLowerCase();
+          refresh();
+        });
+
+        document.getElementById("platform").addEventListener("change", function () {
+          state.platform = this.value;
+          refresh();
+        });
+
+        document.getElementById("language").addEventListener("change", function () {
+          state.lang = this.value;
+          refresh();
+        });
+
+        document.getElementById("fav").addEventListener("change", function () {
+          state.fav = this.value;
+          refresh();
+        });
+        var toastTimer = null;
+        var altIndex = {};
+
+        function nowStr() {
+          var d = new Date();
+          function p(n) { return n < 10 ? "0" + n : "" + n; }
+          return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate())
+            + " " + p(d.getHours()) + ":" + p(d.getMinutes());
+        }
+
+        function toast(msg) {
+          var el = document.getElementById("toast");
+          el.textContent = msg;
+          el.style.opacity = "1";
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () { el.style.opacity = "0"; }, 1600);
+        }
+
+        function findCopy(id) {
+          for (var i = 0; i < copies.length; i++) {
+            if (copies[i].id === id) return copies[i];
+          }
+          return null;
+        }
+
+        var ALTS = {
+          en: [
+            "Limited-time deal! {n} is flying off the shelves - grab yours before it is gone.",
+            "Thousands of happy customers already made {n} their everyday favorite. Free shipping this week.",
+            "Quality you can feel from day one. {n} is the upgrade your routine has been waiting for."
+          ],
+          zh: [
+            "限时好价！{n} 库存不多，点击链接抢先入手。",
+            "真实好评不断，{n} 是提升生活品质的那件小物。",
+            "{n}，用过就回不去的顺手好物，本周包邮。"
+          ]
+        };
+
+        function nextAlt(c) {
+          var pool = ALTS[c.lang] || ALTS.en;
+          var i = altIndex[c.id] || 0;
+          altIndex[c.id] = (i + 1) % pool.length;
+          return pool[i].replace("{n}", c.name);
+        }
+
+        function fallbackCopy(text) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); }
+  catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          return ok;
+        }
+
+        function copyText(text) {
+          function done(ok) {
+            toast(ok ? "已复制到剪贴板" : "复制失败，请手动选中");
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+  navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }).catch(function () {
+              done(fallbackCopy(text));
+            });
+          } else {
+            done(fallbackCopy(text));
+          }
+        }
+
+        document.getElementById("copyList").addEventListener("click", function (e) {
+          var el = e.target;
+          var act = el.getAttribute("data-act");
+          if (!act) return;
+          var c = findCopy(Number(el.getAttribute("data-id")));
+          if (!c) return;
+
+          if (act === "copy") {
+            copyText(c.content);
+          } else if (act === "fav") {
+            c.fav = !c.fav;
+            refresh();
+            toast(c.fav ? "已加入收藏" : "已取消收藏");
+          } else if (act === "regen") {
+            if (el.getAttribute("data-busy") === "1")
+  return;
+            el.setAttribute("data-busy", "1");
+            el.textContent = "生成中…";
+            el.style.color = "#bbb";
+            el.style.cursor = "default";
+            setTimeout(function () {
+              c.content = nextAlt(c);
+              c.time = nowStr();
+              refresh();
+              toast("已重新生成文案");
+            }, 1500);
+          }
+        });
+        refresh();
+    
+</script>
+<div id="vBadge">v21 · marketing_copy.html</div>
+</body>
+</html>

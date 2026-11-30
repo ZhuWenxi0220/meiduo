@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>历史记录 · AI卖家中心</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/seller.css">
+<style>
+/* 本页独有样式 */
+.mono{ font-variant-numeric: tabular-nums; color:#86909c; white-space:nowrap; }
+.filter-bar{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.filter-bar .select, .filter-bar .input{ min-width:0; }
+.filter-bar .input[type="date"]{ width:150px; }
+.filter-bar .kw{ flex:1 1 180px; min-width:150px; }
+.ttype{ display:inline-block; padding:2px 9px; border-radius:4px; font-size:12px; white-space:nowrap; }
+.t-img{ color:#1668dc; background:#e8f3ff; }
+.t-tr { color:#c4258b; background:#fdeaf6; }
+.t-cw { color:#087a50; background:#eaf8f1; }
+.t-sa { color:#6b3fd4; background:#f2ecff; }
+.hstatus{ display:inline-block; padding:2px 9px; border-radius:4px; font-size:12px; white-space:nowrap; }
+.hstatus.ok  { color:#087a50; background:#eaf8f1; }
+.hstatus.fail{ color:#c0392b; background:#fdeceb; }
+.pager{ display:flex; align-items:center; justify-content:flex-end; gap:8px; margin-top:16px; }
+.pg-info{ font-size:12px; color:#86909c; margin-right:4px; }
+.dm-row{ display:grid; grid-template-columns:88px 1fr; gap:10px; font-size:13px; line-height:1.75; }
+.dm-row dt{ color:#86909c; }
+.dm-row dd{ margin:0; color:#1f2329; }
+.dm-detail{ padding:12px 14px; background:#f7f9fc; border-radius:7px; font-size:13px; line-height:1.8; color:#4e5969; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>美多<span class="brand-accent">跨境</span><small>AI卖家中心</small></span>
+    </div>
+    <div class="seller-pill">卖家：哈萨克跨境优选店</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="appSidebar">
+<div class="nav-label">工作台导航</div>
+<nav>
+  <a class="nav-link" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>经营概览</span></a>
+  <a class="nav-link" href="ai_workbench.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>AI 智能发布</span></a>
+  <a class="nav-link" href="ai_copywriter.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg><span>AI 文案生成</span></a>
+  <a class="nav-link" href="ai_image_recognition.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>AI 识图</span></a>
+  <a class="nav-link" href="ai_translate.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>AI 智能翻译</span></a>
+  <a class="nav-link" href="term_library.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>术语库</span></a>
+  <a class="nav-link" href="ai_sentiment_analysis.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>AI 情感分析</span></a>
+  <a class="nav-link" href="ai_batch_process.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>AI 批量处理</span></a>
+  <a class="nav-link active" href="ai_history.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>历史记录</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="marketing_copy.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>营销文案库</span></a>
+  <a class="nav-link" href="product_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>商品管理</span></a>
+  <a class="nav-link" href="product_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>商品详情</span></a>
+  <a class="nav-link" href="order_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>订单管理</span></a>
+  <a class="nav-link" href="shipping_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>发货管理</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="stats_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>数据看板</span></a>
+  <a class="nav-link" href="seller_profile.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>卖家资料</span></a>
+  <a class="nav-link" href="system_settings.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>系统设置</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="shop_preview.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>预览我的店铺</span></a>
+</nav>
+  </aside>
+    <div class="main-content">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">AI 能力 / 过程留痕</div>
+          <h1>AI 处理历史记录</h1>
+          <p>查看过往每一次 AI 识图、翻译、文案和情感分析的执行记录，可按类型、日期和关键词检索。</p>
+        </div>
+        <div class="head-actions">
+          <button class="button" id="doClear">清空历史记录</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="filter-bar">
+          <select class="select" id="fType">
+            <option value="">全部任务类型</option>
+            <option value="AI 识图">AI 识图</option>
+            <option value="AI 英文翻译">AI 英文翻译</option>
+            <option value="AI 营销文案">AI 营销文案</option>
+            <option value="AI 情感分析">AI 情感分析</option>
+          </select>
+          <input class="input" type="date" id="fFrom" title="起始日期">
+          <span class="muted" style="font-size:12px">至</span>
+          <input class="input" type="date" id="fTo" title="结束日期">
+          <input class="input kw" type="text" id="fKw" placeholder="搜索操作对象或结果内容">
+          <button class="button primary" id="doQuery">查询</button>
+          <button class="button" id="doReset">重置</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">执行记录</div>
+          <div class="panel-note">共 <span id="totalCount">0</span> 条</div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width:150px">生成时间</th>
+                <th style="width:120px">任务类型</th>
+                <th>操作对象</th>
+                <th style="width:100px">处理状态</th>
+                <th style="width:80px">耗时</th>
+                <th style="width:110px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+        <div class="pager" id="pager"></div>
+      </div>
+    </div>
+  </div>
+
+  <dialog class="modal" id="detailModal">
+    <div class="modal-head">
+      <h2>处理详情</h2>
+      <button class="button small icon-only" data-close aria-label="关闭">&times;</button>
+    </div>
+    <div class="modal-body">
+      <dl class="dm-row"><dt>任务类型</dt><dd id="dmType"></dd></dl>
+      <dl class="dm-row"><dt>生成时间</dt><dd id="dmTime"></dd></dl>
+      <dl class="dm-row"><dt>操作对象</dt><dd id="dmTarget"></dd></dl>
+      <dl class="dm-row"><dt>处理状态</dt><dd id="dmStatus"></dd></dl>
+      <dl class="dm-row"><dt>耗时</dt><dd id="dmCost"></dd></dl>
+      <div class="dm-detail" id="dmDetail"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="button" data-close>关闭</button>
+    </div>
+  </dialog>
+
+<script type="text/javascript" src="js/seller_history.js"></script>
+<div id="vBadge">v21 &middot; ai_history.html</div>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI商品智能处理 · 卖家工作台</title>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/app.css">
+<style>/* 页面内容区专用样式（外壳规则已剥离，统一由 app.css 接管） */
+.header{ background: #fff; border-bottom: 3px solid #ff6000; }.header-inner{ width: 1200px; margin: 0 auto; height: 80px; display: flex; align-items: center; }.logo{ font-size: 24px; font-weight: bold; color: #ff6000; }.logo span{ color: #333; font-size: 16px; font-weight: normal; margin-left: 10px; }.page-title{ font-size: 22px; margin-bottom: 8px; }.page-desc{ color: #999; font-size: 14px; margin-bottom: 30px; }.upload-area{ border: 2px dashed #ddd; border-radius: 8px; padding: 50px; text-align: center; cursor: pointer; transition: border-color .3s; margin-bottom: 20px; }.upload-area:hover{ border-color: #ff6000; background: #fff8f5; }.upload-area.dragover{ border-color: #ff6000; background: #fff8f5; }.upload-icon{ font-size: 48px; }.upload-text{ color: #999; margin-top: 10px; font-size: 14px; }.upload-text strong{ color: #ff6000; }.preview-box{ text-align: center; margin-bottom: 20px; display: none; }.preview-box img{ max-width: 300px; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }.preview-box .change-btn{ color: #ff6000; cursor: pointer; margin-left: 15px; font-size: 14px; }.btn-process{ display: block; width: 100%; height: 50px; background: #ff6000; color: #fff; border: none; border-radius: 6px; font-size: 18px; cursor: pointer; }.btn-process:hover{ background: #e55500; }.btn-process:disabled{ background: #ccc; cursor: not-allowed; }.loading{ text-align: center; padding: 40px; color: #ff6000; font-size: 16px; display: none; }.result-section{ display: none; }.result-card{ background: #f9f9f9; border-left: 4px solid #ff6000; border-radius: 4px; padding: 20px; margin-bottom: 15px; }.result-card .section-title{ font-size: 16px; font-weight: bold; color: #ff6000; margin-bottom: 10px; }.result-card .section-content{ color: #444; line-height: 1.8; font-size: 14px; white-space: pre-wrap; }/* 上架区 */
+        .publish-box{ display: none; border: 2px solid #ff6000; border-radius: 8px; padding: 25px; margin-top: 25px; background: #fff8f5; }.publish-box h3{ color: #ff6000; margin-bottom: 15px; font-size: 18px; }.publish-row{ display: flex; gap: 15px; margin-bottom: 15px; }.publish-field{ flex: 1; }.publish-field label{ display: block; font-size: 13px; color: #666; margin-bottom: 6px; }.publish-field input{ width: 100%; height: 42px; padding: 0 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }.publish-field input:focus{ outline: none; border-color: #ff6000; }.btn-publish{ width: 100%; height: 48px; background: #ff6000; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }.btn-publish:hover{ background: #e55500; }.btn-publish:disabled{ background: #ccc; cursor: not-allowed; }.publish-msg{ margin-top: 12px; font-size: 14px; display: none; }.publish-msg.ok{ color: #2ba245; display: block; }.publish-msg.err{ color: #e4393c; display: block; }.footer{ text-align: center; padding: 30px; color: #999; font-size: 12px; }#fileInput{ display: none; }.icon{flex:0 0 auto;vertical-align:middle;}/* 版本角标：仅用于确认浏览器加载的是哪一版文件，正式答辩前可整段删除 */
+#vBadge{position:fixed;right:10px;bottom:10px;z-index:9999;background:rgba(31,35,41,.82);color:#fff;
+font:11px/1.6 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',Arial,sans-serif;padding:4px 10px;
+border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
+<style>
+.cat-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;
+  padding:14px 18px;background:#fff;border:1px solid #e6e9ee;border-left:4px solid #ff6000;border-radius:8px}
+.cat-bar label{font-size:13px;font-weight:600;color:#1c2128}
+.cat-bar select{padding:7px 12px;border:1px solid #d7dce3;border-radius:6px;font-size:13.5px;
+  color:#1c2128;background:#fff;min-width:200px;cursor:pointer}
+.cat-bar select:focus{outline:none;border-color:#ff6000}
+.cat-bar button{padding:7px 16px;background:#ff6000;color:#fff;border:0;border-radius:6px;
+  font-size:13.5px;cursor:pointer;transition:.15s}
+.cat-bar button:hover{background:#e05500}
+.cat-tip{font-size:12.5px;color:#77818f}
+.cat-tip.warn{color:#c2690b}
+.src-bar{display:none;margin:0 0 14px;padding:11px 16px;border-radius:7px;font-size:13.5px;line-height:1.6}
+.src-bar.api{background:#eef6ff;border:1px solid #cfe4ff;color:#1c5f9e}
+.src-bar.api b{color:#0d4a80}
+.src-bar.local{background:#fff8ec;border:1px solid #ffe3bb;color:#8a5a12}
+.src-bar.local b{color:#6d440a}
+.api-err{background:#fff5f5;border:1px solid #ffd0d0;border-left:4px solid #e04a4a;border-radius:8px;padding:18px 20px;margin:0 0 16px}
+.api-err-t{font-size:16px;font-weight:700;color:#c02a2a;margin-bottom:8px}
+.api-err-m{font-size:13.5px;color:#8a3a3a;background:#fff;border:1px dashed #f0b8b8;border-radius:6px;padding:9px 12px;margin-bottom:12px;word-break:break-all}
+.api-err-s{font-size:13.5px;font-weight:600;color:#7a3030;margin-bottom:6px}
+.api-err-l{margin:0 0 14px 20px;padding:0;font-size:13.5px;color:#5c4444;line-height:1.9}
+.api-err-l code{background:#fff;border:1px solid #f0c8c8;border-radius:4px;padding:1px 6px;font-size:12.5px;color:#b33030}
+.api-err-btn{border:0;border-radius:6px;padding:8px 15px;background:#8a8f98;color:#fff;cursor:pointer;font:inherit;font-size:13.5px}
+.api-err-btn:hover{background:#767b84}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark">AI</span>
+      <span>美多<span class="brand-accent">跨境</span><small>AI卖家中心</small></span>
+    </div>
+    <div class="seller-pill">卖家：哈萨克跨境优选店</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="appSidebar">
+<div class="nav-label">工作台导航</div>
+<nav>
+  <a class="nav-link" href="index.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg><span>经营概览</span></a>
+  <a class="nav-link active" href="ai_workbench.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/><path d="M5 3v4"/><path d="M3 5h4"/></svg><span>AI 智能发布</span></a>
+  <a class="nav-link" href="ai_copywriter.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg><span>AI 文案生成</span></a>
+  <a class="nav-link" href="ai_image_recognition.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span>AI 识图</span></a>
+  <a class="nav-link" href="ai_translate.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span>AI 智能翻译</span></a>
+  <a class="nav-link" href="term_library.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>术语库</span></a>
+  <a class="nav-link" href="ai_sentiment_analysis.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span>AI 情感分析</span></a>
+  <a class="nav-link" href="ai_batch_process.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span>AI 批量处理</span></a>
+  <a class="nav-link" href="ai_history.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span>历史记录</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="marketing_copy.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg><span>营销文案库</span></a>
+  <a class="nav-link" href="product_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>商品管理</span></a>
+  <a class="nav-link" href="product_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span>商品详情</span></a>
+  <a class="nav-link" href="order_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg><span>订单管理</span></a>
+  <a class="nav-link" href="shipping_manage.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>发货管理</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="stats_detail.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>数据看板</span></a>
+  <a class="nav-link" href="seller_profile.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>卖家资料</span></a>
+  <a class="nav-link" href="system_settings.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>系统设置</span></a>
+  <div class="nav-divider"></div>
+  <a class="nav-link" href="shop_preview.html"><svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span>预览我的店铺</span></a>
+</nav>
+  </aside>
+
+<div class="container" style="width:auto;margin:0;padding:28px 32px;">
+        <h1 class="page-title">🤖 AI商品智能处理</h1>
+        <p class="page-desc">上传一张商品实物图，AI 自动完成：商品识别 → 英文翻译 → 营销文案 → 情感分析，确认后一键上架到买家商城</p>
+
+        <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text"><strong>点击上传</strong> 或拖拽商品图片到此处</div>
+            <div class="upload-text" style="margin-top:5px;font-size:12px;">支持 JPG / PNG，建议 500×500 以上</div>
+        </div>
+        <input type="file" id="fileInput" accept="image/*">
+
+        <div class="preview-box" id="previewBox">
+            <img id="previewImg" src="" alt="预览">
+            <span class="change-btn" onclick="document.getElementById('fileInput').click()">更换图片</span>
+        </div>
+
+        <button class="btn-process" id="btnProcess" disabled onclick="processImage()">开始 AI 智能处理</button>
+
+        <div class="src-bar" id="srcBar" style="display:none;"></div>
+    <div class="cat-bar" id="catBar" style="display:none;">
+            <label>识别类目</label>
+            <select id="catPick" onchange="reanalyze()"></select>
+            <button onclick="reanalyze()">按此类目重新生成</button>
+            <span class="cat-tip" id="catTip"></span>
+        </div>
+
+        <div class="loading" id="loading">
+            <div>AI 正在识别图片并生成文案，请稍候…</div>
+        </div>
+
+        <div class="result-section" id="resultSection"></div>
+
+        <div class="publish-box" id="publishBox">
+            <h3>🚀 一键上架到买家商城</h3>
+            <div class="publish-row">
+                <div class="publish-field" style="flex:2;">
+                    <label>英文商品名（会展示给海外买家，可修改）</label>
+                    <input type="text" id="pubName" placeholder="例如：Gray-blue Textured Tights">
+                </div>
+                <div class="publish-field" style="flex:1;">
+                    <label>价格（元）</label>
+                    <input type="text" id="pubPrice" placeholder="例如：89.00">
+                </div>
+            </div>
+            <button class="btn-publish" id="btnPublish" onclick="publishProduct()">确认上架</button>
+            <div class="publish-msg" id="publishMsg"></div>
+        </div>
+    </div>
+</div>
+
+<div class="footer">多模态跨境电商商品智能处理系统 · AI卖家工作台 · Powered by 硅基流动</div>
+
+<script>
+
+        var API = 'http://127.0.0.1:8001/ai/';   /* 由 跨境电商系统_v2/ai_bridge.py 提供 */
+        var selectedFile = null;
+        var lastResult = '';
+
+        var uploadArea = document.getElementById('uploadArea');
+        var fileInput = document.getElementById('fileInput');
+        var previewBox = document.getElementById('previewBox');
+        var previewImg = document.getElementById('previewImg');
+        var btnProcess = document.getElementById('btnProcess');
+        var loading = document.getElementById('loading');
+        var resultSection = document.getElementById('resultSection');
+        var publishBox = document.getElementById('publishBox');
+
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files[0]) handleFile(e.target.files[0]);
+        });
+        uploadArea.addEventListener('dragover', function(e) { e.preventDefault(); this.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', function() { this.classList.remove('dragover'); });
+        uploadArea.addEventListener('drop', function(e) {
+            e.preventDefault(); this.classList.remove('dragover');
+            if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+        });
+
+        function handleFile(file) {
+            if (!file.type.startsWith('image/')) { if (window.showToast) showToast('请选择图片文件（JPG / PNG）'); return; }
+            selectedFile = file;
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                previewBox.style.display = 'block';
+                uploadArea.style.display = 'none';
+                btnProcess.disabled = false;
+            };
+            reader.readAsDataURL(file);
+            publishBox.style.display = 'none';
+            resultSection.style.display = 'none';
+        }
+
+        function processImage() {
+            if (!selectedFile) return;
+            btnProcess.disabled = true;
+            loading.style.display = 'block';
+            resultSection.style.display = 'none';
+            publishBox.style.display = 'none';
+
+            var formData = new FormData();
+            formData.append('image', selectedFile);
+
+            fetch(API + 'process/', { method: 'POST', body: formData })
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    loading.style.display = 'none';
+                    btnProcess.disabled = false;
+                    if (data.ok) {
+                        lastResult = data.result;
+                        renderResult(data.result);
+                        prefillName(data.result);
+                        publishBox.style.display = 'block';
+                    } else {
+                        showErr(data.error || '未知错误');
+                    }
+                })
+                .catch(function(err) {
+                    loading.style.display = 'none';
+                    btnProcess.disabled = false;
+                    showErr('网络错误：' + err.message + '（请确认后端8000已启动）');
+                });
+        }
+
+        function showErr(msg) {
+            resultSection.innerHTML = '<div class="result-card"><div class="section-title">❌ 处理失败</div><div class="section-content">' + msg + '</div></div>';
+            resultSection.style.display = 'block';
+        }
+
+        // 用【英文翻译】第一行提炼成纯商品标题
+        function prefillName(text) {
+            var m = text.match(/【英文翻译】([\s\S]*?)(?:【|$)/);
+            var name = '';
+            if (m) {
+                var line = m[1].trim().split('\n')[0];
+                // 只取第一个停顿/修饰语之前的核心名词部分
+                line = line.split(/[,.;:！。&]|\s+featuring\s+|\s+designed\s+|\s+perfect for\s+|\s+suitable\s+|\s+made of\s+|\s+which\s+|\s+that\s+/i)[0];
+                // 去掉 This is a / These are / A / An / The 等前缀
+                line = line.replace(/^(this is|these are|it is|that is|here is|there is)\s+/i, '')
+                           .replace(/^(a|an|the)\s+/i, '')
+                           .replace(/\s+/g, ' ').trim();
+                name = line.split(' ').slice(0, 7).join(' ');
+                // 转成标题大小写（每个单词首字母大写）
+                name = name.replace(/\b\w/g, function (c) { return c.toUpperCase(); });
+                if (name.length > 50) name = name.substring(0, 50).trim();
+            }
+            document.getElementById('pubName').value = name;
+            document.getElementById('pubPrice').value = '';
+            document.getElementById('publishMsg').className = 'publish-msg';
+            document.getElementById('publishMsg').textContent = '';
+        }
+
+        function renderResult(text) {
+            var sections = text.split(/(?=【)/).filter(function(s) { return s.trim(); });
+            var html = '';
+            for (var i = 0; i < sections.length; i++) {
+                var match = sections[i].match(/【(.+?)】([\s\S]*)/);
+                if (match) {
+                    html += '<div class="result-card"><div class="section-title">' + match[1] + '</div><div class="section-content">' + match[2].trim() + '</div></div>';
+                }
+            }
+            resultSection.innerHTML = html || '<div class="result-card"><div class="section-content">' + text + '</div></div>';
+            resultSection.style.display = 'block';
+        }
+
+        function publishProduct() {
+            var name = document.getElementById('pubName').value.trim();
+            var price = document.getElementById('pubPrice').value.trim();
+            var msg = document.getElementById('publishMsg');
+            var btn = document.getElementById('btnPublish');
+
+            if (!name) { msg.className = 'publish-msg err'; msg.textContent = '请填写英文商品名'; return; }
+            if (!price) { msg.className = 'publish-msg err'; msg.textContent = '请填写价格'; return; }
+            if (!selectedFile) { msg.className = 'publish-msg err'; msg.textContent = '图片丢失，请重新上传'; return; }
+
+            btn.disabled = true;
+            btn.textContent = '正在上架…';
+            var fd = new FormData();
+            fd.append('image', selectedFile);
+            fd.append('name', name);
+            fd.append('price', price);
+            fd.append('result', lastResult);
+
+            fetch(API + 'publish/', { method: 'POST', body: fd })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    btn.disabled = false;
+                    btn.textContent = '确认上架';
+                    if (data.ok) {
+                        msg.className = 'publish-msg ok';
+                        msg.innerHTML = '🎉 上架成功！<a href="index.html" style="color:#ff6000;font-weight:bold;">点这里去商城首页查看 →</a>';
+                    } else {
+                        msg.className = 'publish-msg err';
+                        msg.textContent = '上架失败：' + (data.error || '未知错误');
+                    }
+                })
+                .catch(function(err) {
+                    btn.disabled = false;
+                    btn.textContent = '确认上架';
+                    msg.className = 'publish-msg err';
+                    msg.textContent = '网络错误：' + err.message;
+                });
+        }
+    
+</script>
+<script type="text/javascript" src="js/seller_vision.js"></script>
+<script type="text/javascript" src="js/seller_workbench.js"></script>
+<div id="vBadge">v21 · ai_workbench.html</div>
+</body>
+</html>
