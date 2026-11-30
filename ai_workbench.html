@@ -9,9 +9,7 @@
 <style>/* 页面内容区专用样式（外壳规则已剥离，统一由 app.css 接管） */
 .header{ background: #fff; border-bottom: 3px solid #ff6000; }.header-inner{ width: 1200px; margin: 0 auto; height: 80px; display: flex; align-items: center; }.logo{ font-size: 24px; font-weight: bold; color: #ff6000; }.logo span{ color: #333; font-size: 16px; font-weight: normal; margin-left: 10px; }.page-title{ font-size: 22px; margin-bottom: 8px; }.page-desc{ color: #999; font-size: 14px; margin-bottom: 30px; }.upload-area{ border: 2px dashed #ddd; border-radius: 8px; padding: 50px; text-align: center; cursor: pointer; transition: border-color .3s; margin-bottom: 20px; }.upload-area:hover{ border-color: #ff6000; background: #fff8f5; }.upload-area.dragover{ border-color: #ff6000; background: #fff8f5; }.upload-icon{ font-size: 48px; }.upload-text{ color: #999; margin-top: 10px; font-size: 14px; }.upload-text strong{ color: #ff6000; }.preview-box{ text-align: center; margin-bottom: 20px; display: none; }.preview-box img{ max-width: 300px; max-height: 300px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }.preview-box .change-btn{ color: #ff6000; cursor: pointer; margin-left: 15px; font-size: 14px; }.btn-process{ display: block; width: 100%; height: 50px; background: #ff6000; color: #fff; border: none; border-radius: 6px; font-size: 18px; cursor: pointer; }.btn-process:hover{ background: #e55500; }.btn-process:disabled{ background: #ccc; cursor: not-allowed; }.loading{ text-align: center; padding: 40px; color: #ff6000; font-size: 16px; display: none; }.result-section{ display: none; }.result-card{ background: #f9f9f9; border-left: 4px solid #ff6000; border-radius: 4px; padding: 20px; margin-bottom: 15px; }.result-card .section-title{ font-size: 16px; font-weight: bold; color: #ff6000; margin-bottom: 10px; }.result-card .section-content{ color: #444; line-height: 1.8; font-size: 14px; white-space: pre-wrap; }/* 上架区 */
         .publish-box{ display: none; border: 2px solid #ff6000; border-radius: 8px; padding: 25px; margin-top: 25px; background: #fff8f5; }.publish-box h3{ color: #ff6000; margin-bottom: 15px; font-size: 18px; }.publish-row{ display: flex; gap: 15px; margin-bottom: 15px; }.publish-field{ flex: 1; }.publish-field label{ display: block; font-size: 13px; color: #666; margin-bottom: 6px; }.publish-field input{ width: 100%; height: 42px; padding: 0 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; }.publish-field input:focus{ outline: none; border-color: #ff6000; }.btn-publish{ width: 100%; height: 48px; background: #ff6000; color: #fff; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }.btn-publish:hover{ background: #e55500; }.btn-publish:disabled{ background: #ccc; cursor: not-allowed; }.publish-msg{ margin-top: 12px; font-size: 14px; display: none; }.publish-msg.ok{ color: #2ba245; display: block; }.publish-msg.err{ color: #e4393c; display: block; }.footer{ text-align: center; padding: 30px; color: #999; font-size: 12px; }#fileInput{ display: none; }.icon{flex:0 0 auto;vertical-align:middle;}/* 版本角标：仅用于确认浏览器加载的是哪一版文件，正式答辩前可整段删除 */
-#vBadge{position:fixed;right:10px;bottom:10px;z-index:9999;background:rgba(31,35,41,.82);color:#fff;
-font:11px/1.6 -apple-system,BlinkMacSystemFont,'Microsoft YaHei',Arial,sans-serif;padding:4px 10px;
-border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
+</style>
 <style>
 .cat-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;
   padding:14px 18px;background:#fff;border:1px solid #e6e9ee;border-left:4px solid #ff6000;border-radius:8px}
@@ -132,7 +130,7 @@ border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
 
 <script>
 
-        var API = 'http://127.0.0.1:8001/ai/';   /* 由 跨境电商系统_v2/ai_bridge.py 提供 */
+        var API = '';   /* 留空：由 seller_workbench.js 走本地演示；接真服务时填服务地址 */
         var selectedFile = null;
         var lastResult = '';
 
@@ -284,6 +282,5 @@ border-radius:6px;pointer-events:none;letter-spacing:.3px;}</style>
 </script>
 <script type="text/javascript" src="js/seller_vision.js"></script>
 <script type="text/javascript" src="js/seller_workbench.js"></script>
-<div id="vBadge">v21 · ai_workbench.html</div>
 </body>
 </html>

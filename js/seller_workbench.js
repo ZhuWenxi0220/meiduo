@@ -181,11 +181,15 @@
   }
 
   /* ============================================================
-   * 识图主流程：强制走真模型（硅基流动 Qwen3-VL）
-   * 接口由 跨境电商系统_v2/ai_bridge.py 提供，默认 8001 端口
-   * 连不上时不再假装成功，直接报错并给出启动指引
+   * 识图主流程：默认走本地演示规则，保证纯静态部署也能完整演示
+   * 如需接真模型，在页面里设置 window.AI_API = "http://你的服务/ai/" 即可
    * ============================================================ */
-  var AI_API = window.AI_API || "http://127.0.0.1:8001/ai/";
+  var AI_API = window.AI_API || "";
+
+  /* 页面没有类目提示条时给一个空实现，避免本地演示时 ReferenceError */
+  if (typeof window.showCatBar !== "function") {
+    window.showCatBar = function () {};
+  }
 
   function esc2(t) {
     return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -201,7 +205,7 @@
       bar.style.display = "block";
     } else if (kind === "local") {
       bar.className = "src-bar local";
-      bar.innerHTML = "💻 识别来源：<b>本地规则引擎</b>（手动切换的应急模式）";
+      bar.innerHTML = "💻 识别来源：<b>本地规则引擎</b>（本地演示模式）";
       bar.style.display = "block";
     } else {
       bar.style.display = "none";
@@ -255,13 +259,19 @@
       if (pb) pb.style.display = "block";
       sourceBadge("local");
       if (info) showCatBar(out.catKey, out.guessed);
-      tip("已切换本地规则引擎");
+      tip("本地演示模式：已用内置规则生成结果");
     });
   };
 
   window.processImage = function () {
     if (!window.selectedFile) {
       tip("请先上传一张商品图片");
+      return;
+    }
+
+    /* 未配置真实 AI 服务时，直接用本地规则跑通演示 */
+    if (!AI_API) {
+      window.forceLocalDemo();
       return;
     }
 
